@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ripiw-landing",
+  "compatibility_date": "2026-11-01",
+
+  // Situs statis hasil `pnpm build` (Astro). Header keamanan dibaca dari dist/_headers.
+  "assets": {
+    "directory": "./dist"
+  },
+
+  // Apex ripiw.id untuk landing. r. dan app. dipakai Worker aplikasi (proyek ripiw).
+  "routes": [{ "pattern": "ripiw.id", "custom_domain": true }]
+}
