@@ -1,13 +1,20 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ripiw-landing",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
 
   // Situs statis hasil `pnpm build` (Astro). Header keamanan dibaca dari dist/_headers.
+  // run_worker_first: Worker memeriksa host dulu (www dialihkan ke apex), lalu meneruskan ke aset.
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true
   },
 
-  // Apex ripiw.id untuk landing. r. dan app. dipakai Worker aplikasi (proyek ripiw).
-  "routes": [{ "pattern": "ripiw.id", "custom_domain": true }]
+  // Apex untuk landing, www hanya untuk dialihkan. r. dan app. dipakai Worker aplikasi (proyek ripiw).
+  "routes": [
+    { "pattern": "ripiw.id", "custom_domain": true },
+    { "pattern": "www.ripiw.id", "custom_domain": true }
+  ]
 }
