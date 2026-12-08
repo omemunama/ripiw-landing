@@ -1,0 +1,91 @@
+---
+import Base from "./Base.astro";
+
+interface Props {
+  frontmatter: { title: string; description: string; heading: string; updated: string };
+}
+const { frontmatter: fm } = Astro.props;
+---
+<Base title={fm.title} description={fm.description}>
+  <article class="wrap prose-wrap">
+    <header class="prose-head">
+      <h1>{fm.heading}</h1>
+      <p class="mut">Berlaku sejak {fm.updated}</p>
+    </header>
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .prose-wrap {
+    padding-block: clamp(40px, 6vw, 80px) clamp(64px, 8vw, 112px);
+    display: grid;
+    gap: 40px;
+  }
+
+  .prose-head {
+    display: grid;
+    gap: 12px;
+    max-width: 720px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  h1 {
+    font-size: var(--t-2xl);
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+
+  .prose {
+    max-width: 720px;
+  }
+
+  .prose :global(h2) {
+    font-size: var(--t-lg);
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    margin: 2.2em 0 0.6em;
+  }
+
+  .prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .prose :global(p),
+  .prose :global(ul) {
+    margin: 0 0 1em;
+  }
+
+  .prose :global(ul) {
+    padding-left: 1.25em;
+  }
+
+  .prose :global(li) {
+    margin-bottom: 0.45em;
+  }
+
+  .prose :global(li::marker) {
+    color: var(--blue);
+  }
+
+  .prose :global(strong) {
+    font-weight: 700;
+  }
+
+  .prose :global(blockquote) {
+    margin: 2em 0 0;
+    padding: 18px 20px;
+    border-radius: var(--r);
+    background: var(--warn-c);
+    color: var(--on-warn-c);
+    font-size: var(--t-sm);
+  }
+
+  .prose :global(blockquote p:last-child) {
+    margin: 0;
+  }
+</style>

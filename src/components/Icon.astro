@@ -1,0 +1,39 @@
+---
+/** Ikon garis kecil (24×24) dalam satu tempat. Selalu dekoratif kecuali diberi label. */
+const P = {
+  pin: "M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z",
+  chat: "M4 5h16v11H9l-5 4V5z",
+  wa: "M20 11.6a8 8 0 01-11.8 7l-4.2 1.1 1.1-4.1A8 8 0 1120 11.6z M9 8.5c.3 2.6 2.4 5 5.5 5.8l1-1.2-1.6-.9-.8.7a4 4 0 01-2.2-2.2l.7-.8-.9-1.6-1.2 1z",
+  check: "M5 12.5l4.5 4.5L19 7.5",
+  minus: "M6 12h12",
+  plus: "M12 6v12M6 12h12",
+  bell: "M6 16V11a6 6 0 0112 0v5l1.5 2h-15L6 16zM10 20.5a2 2 0 004 0",
+  home: "M4 11l8-7 8 7v9h-5v-6H9v6H4v-9z",
+  spark: "M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3zM18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z",
+  headset: "M4 14v-2a8 8 0 0116 0v2M3 14h4v6H4.5A1.5 1.5 0 013 18.5V14zm14 0h4v4.5a1.5 1.5 0 01-1.5 1.5H17v-6z",
+  nfc: "M8.5 7.5a6 6 0 010 9M12 5a9.5 9.5 0 010 14M15.5 2.8a13 13 0 010 18.4",
+} as const;
+
+interface Props {
+  n: keyof typeof P;
+  size?: number;
+  label?: string;
+  class?: string;
+  fill?: boolean;
+}
+const { n, size = 20, label, class: cls, fill = false } = Astro.props;
+---
+<svg
+  class={cls}
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill={fill ? "currentColor" : "none"}
+  stroke={fill ? "none" : "currentColor"}
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  role={label ? "img" : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : "true"}
+><path d={P[n]} /></svg>

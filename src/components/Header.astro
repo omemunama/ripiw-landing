@@ -1,0 +1,119 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo.png";
+import { APP_URL, LINK_LYNK_KARTU } from "../config";
+
+const here = Astro.url.pathname;
+const home = here === "/" ? "" : "/";
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="ripiw.id, ke beranda">
+      <Image src={logo} alt="" width={122} height={28} densities={[1, 2]} loading="eager" />
+    </a>
+    <nav class="nav" aria-label="Utama">
+      <a href={`${home}#cara-kerja`}>Cara kerja</a>
+      <a href={`${home}#harga`}>Harga</a>
+      <a href="/privasi" aria-current={here.startsWith("/privasi") ? "page" : undefined}>Privasi</a>
+    </nav>
+    <div class="actions">
+      <a class="login" href={APP_URL}>Masuk<span class="long"> merchant</span></a>
+      <a class="btn btn-primary btn-sm" href={LINK_LYNK_KARTU} rel="noopener">
+        <span class="long">Beli kartu di Lynk</span><span class="short">Beli kartu</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgb(250 248 255 / 0.92);
+    border-bottom: 1px solid var(--mid);
+  }
+
+  @supports (backdrop-filter: blur(8px)) {
+    .site-header {
+      background: rgb(250 248 255 / 0.8);
+      backdrop-filter: blur(10px);
+    }
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-height: 68px;
+  }
+
+  .brand {
+    flex: none;
+    border-radius: 6px;
+  }
+
+  .brand img {
+    height: 26px;
+    width: auto;
+  }
+
+  .nav {
+    display: none;
+    gap: 28px;
+    margin-left: 16px;
+  }
+
+  .nav a,
+  .login {
+    color: var(--mut);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .nav a:hover,
+  .login:hover,
+  .nav a[aria-current="page"] {
+    color: var(--ink);
+  }
+
+  .login {
+    white-space: nowrap;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-left: auto;
+  }
+
+  .long {
+    display: none;
+  }
+
+  @media (min-width: 560px) {
+    .long {
+      display: inline;
+    }
+
+    .short {
+      display: none;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .nav {
+      display: flex;
+    }
+
+    .brand img {
+      height: 28px;
+    }
+
+    .actions {
+      gap: 24px;
+    }
+  }
+</style>

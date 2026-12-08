@@ -1,0 +1,99 @@
+---
+import Icon from "./Icon.astro";
+
+type Cell = boolean | string;
+const rows: { f: string; basic: Cell; plus: Cell }[] = [
+  { f: "Halaman pelanggan (ulasan dan masukan)", basic: true, plus: true },
+  { f: "Notifikasi Telegram setiap masukan", basic: true, plus: true },
+  { f: "Riwayat masukan di dasbor", basic: "7 hari terakhir", plus: "Tanpa batas" },
+  { f: "Analisis AI per masukan", basic: false, plus: "Hingga 300 per bulan" },
+  { f: "Laporan harian dengan rangkuman AI", basic: false, plus: true },
+  { f: "Notifikasi hanya untuk keluhan berat", basic: false, plus: true },
+];
+---
+<div class="tbl-wrap">
+  <table>
+    <caption class="sr-only">Perbandingan paket Basic dan Plus</caption>
+    <thead>
+      <tr>
+        <th scope="col">Fitur</th>
+        <th scope="col">Basic</th>
+        <th scope="col">Plus</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr>
+          <th scope="row">{r.f}</th>
+          {[r.basic, r.plus].map((c) => (
+            <td>
+              {c === true ? (
+                <Icon n="check" size={20} class="yes" label="Ya" />
+              ) : c === false ? (
+                <Icon n="minus" size={20} class="no" label="Tidak" />
+              ) : (
+                <span>{c}</span>
+              )}
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .tbl-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: var(--surf);
+  }
+
+  table {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    font-size: var(--t-sm);
+  }
+
+  th,
+  td {
+    padding: 14px 18px;
+    text-align: left;
+    vertical-align: middle;
+    border-top: 1px solid var(--mid);
+  }
+
+  thead th {
+    border-top: 0;
+    font-size: 0.9375rem;
+    background: var(--low);
+  }
+
+  thead th:last-child {
+    color: var(--blue);
+  }
+
+  tbody th {
+    font-weight: 500;
+    width: 50%;
+  }
+
+  td {
+    width: 25%;
+    font-weight: 600;
+  }
+
+  td:last-child {
+    background: rgb(238 240 255 / 0.5);
+  }
+
+  :global(.yes) {
+    color: var(--ok);
+  }
+
+  :global(.no) {
+    color: #8a8da0;
+  }
+</style>

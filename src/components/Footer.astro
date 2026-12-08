@@ -1,0 +1,97 @@
+---
+import { Image } from "astro:assets";
+import logoWhite from "../assets/logo-white.png";
+import { APP_URL, EMAIL_KONTAK, waBeli } from "../config";
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap grid">
+    <div class="who">
+      <Image src={logoWhite} alt="ripiw.id" width={122} height={28} densities={[1, 2]} />
+      <p>Kartu NFC dan QR untuk ulasan Google dan masukan pelanggan.</p>
+    </div>
+    <nav aria-label="Tautan bawah">
+      <ul>
+        <li><a href="/#cara-kerja">Cara kerja</a></li>
+        <li><a href="/#harga">Harga</a></li>
+        <li><a href="/#tanya">Pertanyaan</a></li>
+        <li><a href="/privasi">Kebijakan privasi</a></li>
+        <li><a href={APP_URL}>Masuk merchant</a></li>
+      </ul>
+    </nav>
+    <div class="contact">
+      <p>Kontak</p>
+      <ul>
+        <li><a href={waBeli} rel="noopener">WhatsApp admin</a></li>
+        <li><a href={`mailto:${EMAIL_KONTAK}`}>{EMAIL_KONTAK}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap base">
+    <p>&copy; {year} ripiw.id</p>
+    <p>Google Maps adalah merek milik Google LLC. ripiw.id tidak berafiliasi dengan Google.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--navy);
+    color: #d6dcf5;
+    font-size: var(--t-sm);
+    padding-block: 56px 32px;
+  }
+
+  .grid {
+    display: grid;
+    gap: 36px;
+  }
+
+  .who img {
+    height: 28px;
+    width: auto;
+    margin-bottom: 14px;
+  }
+
+  .who p {
+    max-width: 30ch;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  a {
+    color: #fff;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  .contact p {
+    color: #aab4dc;
+    margin-bottom: 10px;
+  }
+
+  .base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid rgb(255 255 255 / 0.14);
+    color: #aab4dc;
+  }
+
+  @media (min-width: 760px) {
+    .grid {
+      grid-template-columns: 1.4fr 1fr 1fr;
+    }
+  }
+</style>
