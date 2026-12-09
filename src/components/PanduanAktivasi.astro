@@ -1,0 +1,96 @@
+---
+const langkah = ["Isi formulir aktivasi", "Masuk ke dasbor", "Atur nama login dan Telegram", "Cek halaman ulasan"];
+---
+<div class="guide reveal">
+  <div class="guide-head">
+    <h3>Panduan video: mengaktifkan kartu</h3>
+    <p class="mut">Tonton langkah mengaktifkan kartu, dari formulir sampai halaman ulasan siap dipakai.</p>
+  </div>
+  <figure class="player">
+    <div class="frame">
+      <video
+        controls
+        playsinline
+        preload="metadata"
+        width="1280"
+        height="720"
+        poster="/video-aktivasi-poster.jpg"
+        aria-label="Panduan video mengaktifkan kartu ripiw.id dengan narasi bahasa Indonesia"
+      >
+        <source src="/ripiwid_aktivasi.mp4" type="video/mp4" />
+        Peramban Anda tidak dapat memutar video ini. <a href="/ripiwid_aktivasi.mp4">Unduh videonya</a>.
+      </video>
+    </div>
+    <figcaption>
+      <ul>
+        {langkah.map((t) => <li>{t}</li>)}
+      </ul>
+    </figcaption>
+  </figure>
+</div>
+
+<style>
+  .guide {
+    margin-top: clamp(48px, 6vw, 80px);
+  }
+
+  .guide-head {
+    max-width: 60ch;
+    margin: 0 auto clamp(20px, 3vw, 32px);
+    text-align: center;
+  }
+
+  .guide-head h3 {
+    margin: 0 0 8px;
+  }
+
+  .guide-head p {
+    margin: 0;
+  }
+
+  .player {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  .frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--r-lg);
+    background: #0a1233;
+    aspect-ratio: 16 / 9;
+    box-shadow:
+      0 24px 56px rgb(20 34 75 / 0.18),
+      0 0 0 1px rgb(20 34 75 / 0.08);
+  }
+
+  video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  figcaption {
+    margin-top: 18px;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: var(--t-sm);
+    font-weight: 600;
+    color: var(--on-sec);
+    background: var(--sec);
+  }
+</style>
