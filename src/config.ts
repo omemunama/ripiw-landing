@@ -13,7 +13,7 @@ export const LINK_LYNK_KARTU = "https://lynk.id/ripiw/v1qp5qjnl8g0";
 export const LINK_LYNK_PLUS = "https://lynk.id/ripiw/x1rlzyer4gm9";
 
 /** Harga acuan untuk teks di halaman (sesuaikan bila harga di Lynk berubah). */
-export const HARGA_KARTU = "Rp35.000";
+export const HARGA_KARTU = "Rp50.000";
 export const HARGA_PLUS = "Rp10.000";
 
 /** Email kontak umum dan privasi. */
