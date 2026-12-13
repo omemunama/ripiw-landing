@@ -1,10 +1,7 @@
 ---
 import { Image } from "astro:assets";
-import logoWhite from "../assets/logo-white.png";
-import { fauxQr } from "../lib/qr";
+import kartu from "../assets/ripiw-design-release.png";
 import { HARGA_KARTU, LINK_LYNK_KARTU } from "../config";
-
-const qr = fauxQr(25, 11);
 ---
 <section class="hero">
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -27,59 +24,116 @@ const qr = fauxQr(25, 11);
       </p>
     </div>
 
-    <figure class="scene-wrap">
-      <div
-        class="scene"
-        role="img"
-        aria-label="Ilustrasi: ponsel ditempelkan ke kartu ripiw.id di meja kasir. Layar ponsel menampilkan halaman pelanggan dengan dua pilihan, Beri Ulasan di Google Maps atau Ada kendala atau masukan?"
-      >
-        <div class="counter" aria-hidden="true"></div>
+    <div class="showcase" role="group" aria-roledescription="carousel" aria-label="Tampilan ripiw.id: video singkat dan contoh scan">
+      <input class="rd" type="radio" name="hero-slide" id="hs-1" aria-label="Tampilkan video 15 detik" checked />
+      <input class="rd" type="radio" name="hero-slide" id="hs-2" aria-label="Tampilkan contoh scan pada stand dan ponsel" />
 
-        <div class="standee" aria-hidden="true">
-          <div class="card">
-            <Image class="card-logo" src={logoWhite} alt="" width={180} height={41} densities={[1, 2]} loading="eager" />
-            <p class="card-call">Tempel ponsel atau pindai QR</p>
-            <div class="card-qr">
-              <svg viewBox="-2 -2 29 29" fill-rule="evenodd"><path d={qr} /></svg>
+      <div class="viewport">
+        <figure class="slide s1" aria-roledescription="slide" aria-label="1 dari 2: video 15 detik">
+          <div class="reel">
+            <video
+              autoplay
+              playsinline
+              controls
+              controlslist="nodownload"
+              oncontextmenu="return false"
+              preload="auto"
+              width="480"
+              height="854"
+              poster="/reels-poster.jpg"
+              aria-label="Video singkat 15 detik tentang stand ripiw.id, dengan narasi dan musik"
+            >
+              <source src="/ripiw_reels.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <figcaption class="sample-note">Video singkat 15 detik tentang stand ripiw.id. Tekan putar untuk menonton dengan suara.</figcaption>
+        </figure>
+
+        <figure class="slide s2 scene-wrap" aria-roledescription="slide" aria-label="2 dari 2: tampilan scan">
+          <div
+            class="scene"
+            role="img"
+            aria-label="Ilustrasi: ponsel ditempelkan ke titik NFC pada stand ripiw.id di meja kasir. Stand berisi kode QR, dan layar ponsel menampilkan halaman pelanggan dengan dua pilihan, Beri Ulasan di Google Maps atau Ada kendala atau masukan?"
+          >
+            <div class="counter" aria-hidden="true"></div>
+
+            <div class="standee" aria-hidden="true">
+              <Image
+                class="card"
+                src={kartu}
+                alt=""
+                width={420}
+                densities={[1, 2]}
+                sizes="(min-width: 960px) 250px, 40vw"
+                loading="eager"
+              />
+              <div class="stand"></div>
             </div>
-            <div class="card-nfc">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8.5 7.5a6 6 0 010 9M12 5a9.5 9.5 0 010 14M15.5 2.8a13 13 0 010 18.4" /></svg>
-              <span>NFC</span>
+
+            <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+
+            <div class="phone" aria-hidden="true">
+              <div class="screen">
+                <div class="page">
+                  <div class="pg-badge">
+                    <svg viewBox="0 0 24 24"><path fill="#fff" d="M12 1.8l2.4 1.7 2.9-.1 1 2.8 2.4 1.7-.9 2.8.9 2.8-2.4 1.7-1 2.8-2.9-.1L12 20.2l-2.4-1.7-2.9.1-1-2.8-2.4-1.7.9-2.8-.9-2.8 2.4-1.7 1-2.8 2.9.1L12 1.8z" /><path d="M8.3 12.2l2.4 2.4 4.9-5" stroke="#1d4ed8" stroke-width="2.2" fill="none" /></svg>
+                  </div>
+                  <p class="pg-title">Terima kasih sudah berkunjung!</p>
+                  <p class="pg-sub">Bagikan kesan Anda agar tempat ini semakin bermanfaat.</p>
+                  <div class="pg-choices">
+                    <div class="pg-card">
+                      <span class="pg-ico blue"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z" /></svg></span>
+                      <span class="pg-txt"><b>Beri Ulasan di Google Maps</b><span>Cerita Anda membantu pengunjung lain mengenal kami</span></span>
+                    </div>
+                    <div class="pg-or">ATAU</div>
+                    <div class="pg-card">
+                      <span class="pg-ico green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0116 0v2" /><rect x="3" y="14" width="4" height="6" rx="1.5" /><rect x="17" y="14" width="4" height="6" rx="1.5" /></svg></span>
+                      <span class="pg-txt"><b>Ada kendala atau masukan?</b><span>Sampaikan agar bisa kami tindaklanjuti.</span></span>
+                    </div>
+                  </div>
+                  <p class="pg-foot">ripiw.id</p>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="stand"></div>
-        </div>
-
-        <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
-
-        <div class="phone" aria-hidden="true">
-          <div class="screen">
-            <div class="page">
-              <div class="pg-badge">
-                <svg viewBox="0 0 24 24"><path fill="#fff" d="M12 1.8l2.4 1.7 2.9-.1 1 2.8 2.4 1.7-.9 2.8.9 2.8-2.4 1.7-1 2.8-2.9-.1L12 20.2l-2.4-1.7-2.9.1-1-2.8-2.4-1.7.9-2.8-.9-2.8 2.4-1.7 1-2.8 2.9.1L12 1.8z" /><path d="M8.3 12.2l2.4 2.4 4.9-5" stroke="#1d4ed8" stroke-width="2.2" fill="none" /></svg>
-              </div>
-              <p class="pg-title">Terima kasih sudah berkunjung!</p>
-              <p class="pg-sub">Bagikan kesan Anda agar tempat ini semakin bermanfaat.</p>
-              <div class="pg-choices">
-                <div class="pg-card">
-                  <span class="pg-ico blue"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z" /></svg></span>
-                  <span class="pg-txt"><b>Beri Ulasan di Google Maps</b><span>Cerita Anda membantu pengunjung lain mengenal kami</span></span>
-                </div>
-                <div class="pg-or">ATAU</div>
-                <div class="pg-card">
-                  <span class="pg-ico green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0116 0v2" /><rect x="3" y="14" width="4" height="6" rx="1.5" /><rect x="17" y="14" width="4" height="6" rx="1.5" /></svg></span>
-                  <span class="pg-txt"><b>Ada kendala atau masukan?</b><span>Sampaikan agar bisa kami tindaklanjuti.</span></span>
-                </div>
-              </div>
-              <p class="pg-foot">ripiw.id</p>
-            </div>
-          </div>
-        </div>
+          <figcaption class="sample-note">Contoh tampilan. Teks di layar sama dengan halaman pelanggan yang asli.</figcaption>
+        </figure>
       </div>
-      <figcaption class="sample-note">Contoh tampilan. Teks di layar sama dengan halaman pelanggan yang asli.</figcaption>
-    </figure>
+
+      <div class="ctrl" aria-hidden="true">
+        <label class="arr prev" for="hs-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></label>
+        <div class="tabs">
+          <label class="tab t1" for="hs-1">Video 15 detik</label>
+          <label class="tab t2" for="hs-2">Tampilan scan</label>
+        </div>
+        <label class="arr next" for="hs-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></label>
+      </div>
+    </div>
   </div>
 </section>
+
+<script>
+  // Pindah slide: video dijeda supaya suaranya tidak terus berjalan di belakang. Saat kembali ke slide
+  // video, lanjutkan hanya kalau video memang sedang diputar sebelum pindah.
+  const video = document.querySelector<HTMLVideoElement>(".reel video");
+  const slides = document.querySelectorAll<HTMLInputElement>('input[name="hero-slide"]');
+  let sedangDiputar = false;
+
+  slides.forEach((radio) => {
+    radio.addEventListener("change", () => {
+      if (!video || !radio.checked) return;
+      if (radio.id === "hs-1") {
+        if (sedangDiputar) video.play().catch(() => {});
+        sedangDiputar = false;
+      } else if (!video.paused && !video.ended) {
+        sedangDiputar = true;
+        video.pause();
+      } else {
+        sedangDiputar = false;
+      }
+    });
+  });
+</script>
 
 <style>
   .hero {
@@ -153,6 +207,7 @@ const qr = fauxQr(25, 11);
 
   .hero-grid {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 48px;
     align-items: center;
   }
@@ -234,17 +289,191 @@ const qr = fauxQr(25, 11);
   }
 
   /* ── Adegan kasir ── */
-  .scene-wrap {
-    margin: 0;
+  /* Carousel tanpa JavaScript: dua radio menentukan slide mana yang tampil. */
+  .showcase {
+    position: relative;
     width: 100%;
     max-width: 520px;
     justify-self: center;
     display: grid;
-    gap: 12px;
+    gap: 22px;
   }
 
-  .scene-wrap .sample-note {
+  .rd {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .viewport {
+    display: grid;
+  }
+
+  .slide {
+    grid-area: 1 / 1;
+    margin: 0;
+    display: grid;
+    gap: 12px;
+    align-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.45s ease,
+      transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1),
+      visibility 0s linear 0.55s;
+  }
+
+  .s1 {
+    container-type: inline-size;
+    transform: translateX(-32px);
+  }
+
+  .s2 {
+    transform: translateX(32px);
+  }
+
+  #hs-1:checked ~ .viewport .s1,
+  #hs-2:checked ~ .viewport .s2 {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .slide .sample-note {
     text-align: center;
+  }
+
+  /* Slide 1: video vertikal dalam bingkai ponsel */
+  .reel {
+    position: relative;
+    width: 60cqw;
+    aspect-ratio: 9 / 16;
+    justify-self: center;
+  }
+
+  .reel::before {
+    content: "";
+    position: absolute;
+    inset: -6% -30% -4%;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(96 140 255 / 0.45), transparent);
+  }
+
+  .reel video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 3.2cqw;
+    background: #0a1233;
+    object-fit: cover;
+    box-shadow:
+      0 0 0 0.35cqw rgb(255 255 255 / 0.16),
+      0 5cqw 8cqw -3cqw rgb(5 10 40 / 0.65);
+  }
+
+  /* Kontrol: panah besar dan tab, supaya jelas ada tampilan lain */
+  .ctrl {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    padding: 5px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.1);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
+  }
+
+  .tab {
+    padding: 9px 10px;
+    border-radius: 999px;
+    font-size: var(--t-xs);
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: #c9d4f8;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  .tab:hover {
+    color: #fff;
+  }
+
+  #hs-1:checked ~ .ctrl .t1,
+  #hs-2:checked ~ .ctrl .t2 {
+    background: #fff;
+    color: var(--navy);
+    cursor: default;
+  }
+
+  .arr {
+    position: relative;
+    flex: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: var(--blue-2);
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.3) inset,
+      0 10px 28px -8px #2563eb;
+    cursor: pointer;
+    transition: background-color 0.2s, opacity 0.2s, transform 0.2s;
+  }
+
+  .arr svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .arr:hover {
+    background: #3b74f0;
+    transform: scale(1.06);
+  }
+
+  /* Panah yang tidak berguna di slide ini diredam */
+  #hs-1:checked ~ .ctrl .prev,
+  #hs-2:checked ~ .ctrl .next {
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.28);
+    opacity: 0.45;
+    cursor: default;
+    transform: none;
+  }
+
+  /* Cincin berdenyut di panah yang perlu ditekan */
+  #hs-1:checked ~ .ctrl .next::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid #8fb0ff;
+    opacity: 0;
+  }
+
+  #hs-1:focus-visible ~ .ctrl .t1,
+  #hs-1:focus-visible ~ .ctrl .prev,
+  #hs-2:focus-visible ~ .ctrl .t2,
+  #hs-2:focus-visible ~ .ctrl .next {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
+
+  .scene-wrap {
+    margin: 0;
+    display: grid;
+    gap: 12px;
   }
 
   .scene {
@@ -273,68 +502,22 @@ const qr = fauxQr(25, 11);
 
   .standee {
     position: absolute;
-    left: 3cqw;
-    top: 17cqw;
-    width: 41cqw;
+    left: 1cqw;
+    top: 7.4cqw;
+    width: 48cqw;
   }
 
+  /* Desain kartu asli (rasio A6) di dalam stand akrilik */
   .card {
-    position: relative;
-    height: 58cqw;
-    border-radius: 3cqw;
-    padding: 4cqw 3.6cqw 3.4cqw;
-    background: var(--blue);
-    color: #fff;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2.4cqw;
-    box-shadow:
-      0 0.5cqw 0 #00359a,
-      0 4cqw 6cqw -3cqw rgb(20 34 75 / 0.45);
-  }
-
-  .card-logo {
-    width: 24cqw;
-    height: auto;
-  }
-
-  .card-call {
-    font-size: 2.5cqw;
-    line-height: 1.25;
-    font-weight: 700;
-    text-align: center;
-  }
-
-  .card-qr {
-    width: 27cqw;
-    aspect-ratio: 1;
-    padding: 1.6cqw;
-    border-radius: 2cqw;
-    background: #fff;
-    color: var(--navy);
-  }
-
-  .card-qr svg {
+    display: block;
     width: 100%;
-    height: 100%;
-    fill: currentColor;
-  }
-
-  .card-nfc {
-    margin-top: auto;
-    display: flex;
-    align-items: center;
-    gap: 1cqw;
-    font-size: 2.1cqw;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    opacity: 0.9;
-  }
-
-  .card-nfc svg {
-    width: 3.6cqw;
-    height: 3.6cqw;
+    height: auto;
+    aspect-ratio: 1191 / 1679;
+    border-radius: 1.4cqw;
+    box-shadow:
+      0 0 0 0.45cqw rgb(255 255 255 / 0.42),
+      0 0.5cqw 0 0.45cqw rgb(255 255 255 / 0.2),
+      0 4cqw 6cqw -3cqw rgb(5 10 40 / 0.6);
   }
 
   .stand {
@@ -350,8 +533,8 @@ const qr = fauxQr(25, 11);
   /* Sinyal NFC di titik sentuh */
   .rings {
     position: absolute;
-    left: 45cqw;
-    top: 27cqw;
+    left: 44.1cqw;
+    top: 15cqw;
     width: 0;
     height: 0;
     z-index: 3;
@@ -371,7 +554,7 @@ const qr = fauxQr(25, 11);
   .phone {
     position: absolute;
     z-index: 2;
-    left: 53cqw;
+    left: 55.5cqw;
     top: 5cqw;
     width: 43cqw;
     height: 86cqw;
@@ -528,25 +711,34 @@ const qr = fauxQr(25, 11);
 
   /* Satu momen gerak: ponsel mendekat, kartu mengirim sinyal, layar menyala. */
   @media (prefers-reduced-motion: no-preference) {
-    .phone {
-      animation: approach 0.95s cubic-bezier(0.2, 0.75, 0.25, 1) 0.2s both;
+    #hs-2:checked ~ .viewport .phone {
+      animation: approach 0.95s cubic-bezier(0.2, 0.75, 0.25, 1) 0.35s both;
     }
 
     /* Sinyal NFC berulang tiap beberapa detik */
-    .rings i {
+    #hs-2:checked ~ .viewport .rings i {
       animation: ping 4.2s ease-out infinite;
     }
 
-    .rings i:nth-child(1) {
-      animation-delay: 1.05s;
+    #hs-2:checked ~ .viewport .rings i:nth-child(1) {
+      animation-delay: 1.2s;
     }
 
-    .rings i:nth-child(2) {
-      animation-delay: 1.3s;
+    #hs-2:checked ~ .viewport .rings i:nth-child(2) {
+      animation-delay: 1.45s;
     }
 
-    .rings i:nth-child(3) {
-      animation-delay: 1.55s;
+    #hs-2:checked ~ .viewport .rings i:nth-child(3) {
+      animation-delay: 1.7s;
+    }
+
+    /* Di slide pertama, panah ke depan menonjol: cincin berdenyut dan chevron bergerak pelan */
+    #hs-1:checked ~ .ctrl .next::after {
+      animation: arrow-ping 2s ease-out infinite;
+    }
+
+    #hs-1:checked ~ .ctrl .next svg {
+      animation: nudge-r 1.2s ease-in-out infinite;
     }
 
     .grad {
@@ -565,13 +757,13 @@ const qr = fauxQr(25, 11);
       animation: drift-c 22s ease-in-out infinite alternate;
     }
 
-    .scene::before {
+    #hs-2:checked ~ .viewport .scene::before {
       animation: breathe 5s ease-in-out infinite;
     }
 
     /* Satu urutan masuk: judul, paragraf, tombol, lalu adegan */
     .copy > *,
-    .scene-wrap {
+    .showcase {
       animation: enter 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
     }
 
@@ -591,12 +783,31 @@ const qr = fauxQr(25, 11);
       animation-delay: 0.42s;
     }
 
-    .scene-wrap {
+    .showcase {
       animation-delay: 0.15s;
     }
 
-    .page {
-      animation: light 0.5s ease-out 1.3s both;
+    #hs-2:checked ~ .viewport .page {
+      animation: light 0.5s ease-out 1.4s both;
+    }
+  }
+
+  @keyframes arrow-ping {
+    0% {
+      transform: scale(1);
+      opacity: 0.9;
+    }
+
+    80%,
+    100% {
+      transform: scale(1.7);
+      opacity: 0;
+    }
+  }
+
+  @keyframes nudge-r {
+    50% {
+      transform: translateX(4px);
     }
   }
 
@@ -675,13 +886,30 @@ const qr = fauxQr(25, 11);
     }
   }
 
+  @media (min-width: 420px) {
+    .tab {
+      padding: 9px 16px;
+      font-size: var(--t-sm);
+    }
+
+    .arr {
+      width: 52px;
+      height: 52px;
+    }
+
+    .arr svg {
+      width: 26px;
+      height: 26px;
+    }
+  }
+
   @media (min-width: 960px) {
     .hero-grid {
       grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
       gap: 56px;
     }
 
-    .scene-wrap {
+    .showcase {
       justify-self: end;
     }
   }

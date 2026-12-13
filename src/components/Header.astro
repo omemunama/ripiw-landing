@@ -13,6 +13,7 @@ const home = here === "/" ? "" : "/";
     </a>
     <nav class="nav" aria-label="Utama">
       <a href={`${home}#cara-kerja`}>Cara kerja</a>
+      <a href={`${home}#produk`}>Produk</a>
       <a href={`${home}#harga`}>Harga</a>
       <a href="/privasi" aria-current={here.startsWith("/privasi") ? "page" : undefined}>Privasi</a>
     </nav>
@@ -43,9 +44,10 @@ const home = here === "/" ? "" : "/";
 
   .bar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 24px;
-    min-height: 68px;
+    gap: 6px 24px;
+    padding-block: 10px 0;
   }
 
   .brand {
@@ -58,10 +60,23 @@ const home = here === "/" ? "" : "/";
     width: auto;
   }
 
+  /* Ponsel: menu jadi baris kedua di bawah logo dan tombol. */
   .nav {
+    display: flex;
+    order: 3;
+    flex: 1 0 100%;
+    gap: 22px;
+    padding-bottom: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav::-webkit-scrollbar {
     display: none;
-    gap: 28px;
-    margin-left: 16px;
+  }
+
+  .nav a {
+    white-space: nowrap;
   }
 
   .nav a,
@@ -104,8 +119,19 @@ const home = here === "/" ? "" : "/";
   }
 
   @media (min-width: 900px) {
+    .bar {
+      flex-wrap: nowrap;
+      min-height: 68px;
+      padding-block: 0;
+    }
+
     .nav {
-      display: flex;
+      order: 0;
+      flex: none;
+      gap: 28px;
+      margin-left: 16px;
+      padding-bottom: 0;
+      overflow: visible;
     }
 
     .brand img {
