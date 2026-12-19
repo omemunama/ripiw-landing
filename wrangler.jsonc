@@ -1,6 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ripiw-landing",
+  // Akun Cloudflare pemilik zona ripiw.id (Kodepagi). ID akun bukan rahasia; token API ada di .env (tidak di-commit).
+  "account_id": "e60acb40499664e1be4af600b7dbf65c",
   "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
 
