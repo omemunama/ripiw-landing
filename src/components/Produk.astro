@@ -2,41 +2,27 @@
 import { Image } from "astro:assets";
 import Icon from "./Icon.astro";
 import foto from "../assets/akrilik_stand.jpeg";
-import { HARGA_KARTU, HARGA_PLUS, LINK_LYNK_KARTU } from "../config";
+import { LINK_LYNK_KARTU, waTanya } from "../config";
 
-// Keterangan produk disamakan dengan halaman produk di Lynk.id.
 const keunggulan = [
   "Bayar sekali, tanpa langganan wajib",
-  "Pelanggan tidak perlu install aplikasi",
-  "Bisa scan QR, atau tap NFC untuk HP yang mendukung",
-  "Masukan pelanggan bisa diterima lewat Telegram Anda",
-  "Bonus Plus 1 bulan saat kartu pertama kali diaktifkan",
+  "Pelanggan tidak perlu install aplikasi atau membuat akun",
+  "Scan QR, atau tempel HP untuk yang mendukung NFC",
+  "Masukan pelanggan sampai ke Telegram Anda",
 ];
 
 const diterima = [
   "1 stand akrilik A6 berisi kartu cetak ripiw.id dengan QR unik",
   "NFC aktif dengan tautan yang sama dengan QR",
-  "Akses dasbor (kode kartu + PIN) untuk melihat masukan pelanggan",
-  "Panduan aktivasi singkat",
-];
-
-const caraPakai = [
-  "Pindai QR pada stand untuk aktivasi pertama.",
-  "Buat PIN dan isi tautan ulasan Google Maps usaha Anda.",
-  "Taruh stand di tempat yang mudah dilihat pelanggan. Selesai.",
-];
-
-const catatan = [
-  "Ulasan sepenuhnya pilihan pelanggan Anda. ripiw.id tidak memberi imbalan, tidak menyaring ulasan, dan tidak menjanjikan bintang tertentu, sesuai kebijakan Google.",
-  "NFC bekerja di HP yang punya NFC. HP tanpa NFC tetap bisa memakai QR.",
-  "Pastikan usaha Anda sudah punya profil di Google Maps.",
+  "Akses dasbor (kode + PIN) untuk melihat masukan pelanggan",
+  "Panduan aktivasi singkat, termasuk video",
 ];
 ---
 <section class="section produk" id="produk" aria-labelledby="produk-judul">
   <div class="wrap">
     <div class="section-head reveal">
       <h2 id="produk-judul">Stand akrilik A6 dengan QR dan NFC, siap dipakai.</h2>
-      <p class="lead">Bikin pelanggan mudah memberi ulasan di Google Maps, cukup scan atau tap.</p>
+      <p class="lead">Taruh di kasir atau meja. Pelanggan cukup scan atau tempel HP.</p>
     </div>
 
     <div class="top">
@@ -54,18 +40,17 @@ const catatan = [
 
       <div class="info reveal r2">
         <p class="intro">
-          Stand akrilik A6 (105 × 148 mm) dengan QR dan NFC yang sudah siap dipakai. Taruh di kasir atau
-          meja, pelanggan arahkan kamera HP atau tempelkan HP ke stand, lalu pilih:
+          Pelanggan arahkan kamera HP ke QR, atau tempelkan HP ke stand, lalu memilih:
         </p>
 
         <ul class="two">
           <li>
             <span class="ico blue"><Icon n="pin" fill size={22} /></span>
-            Beri ulasan di Google Maps
+            Menulis ulasan di Google Maps
           </li>
           <li>
             <span class="ico green"><Icon n="headset" size={22} /></span>
-            Kirim masukan langsung ke Anda
+            Mengirim masukan pribadi langsung ke Anda
           </li>
         </ul>
         <p class="mut">Dua pilihan ini setara. Pelanggan bebas memilih mana yang cocok untuknya.</p>
@@ -75,13 +60,10 @@ const catatan = [
         </ul>
 
         <div class="buy">
-          <div class="price">
-            <span class="amount tnum">{HARGA_KARTU}</span>
-            <span class="per">sekali bayar</span>
-          </div>
-          <a class="btn btn-primary" href={LINK_LYNK_KARTU} rel="noopener">Beli kartu di Lynk</a>
+          <a class="btn btn-primary" href={LINK_LYNK_KARTU} rel="noopener">Beli di Lynk</a>
+          <a class="btn btn-quiet" href={waTanya} rel="noopener">Tanya lewat WhatsApp</a>
         </div>
-        <p class="sample-note">Pembayaran dan pengiriman diproses di Lynk.id.</p>
+        <p class="sample-note">Harga ada di bagian <a href="#harga">Harga</a>. Pembayaran dan pengiriman diproses di Lynk.id.</p>
       </div>
     </div>
 
@@ -92,27 +74,6 @@ const catatan = [
           <ul class="plain">
             {diterima.map((t) => <li>{t}</li>)}
           </ul>
-        </section>
-
-        <section aria-labelledby="pk-cara">
-          <h3 id="pk-cara">Cara pakai</h3>
-          <ol class="steps">
-            {caraPakai.map((t) => <li>{t}</li>)}
-          </ol>
-        </section>
-
-        <section class="wide" aria-labelledby="pk-paket">
-          <h3 id="pk-paket">Paket Basic dan Plus</h3>
-          <p class="mut">
-            <b>Basic</b> (harga kartu ini): scan QR dan tap NFC, halaman pelanggan, masukan masuk ke dasbor.
-            Riwayat masukan di dasbor tersimpan 7 hari.
-          </p>
-          <p class="mut">
-            <b>Plus</b> (perpanjangan {HARGA_PLUS}/bulan, dibeli terpisah): riwayat lebih panjang, ringkasan
-            masukan dengan AI, dan laporan. Setelah bonus 1 bulan habis, kartu tetap berfungsi sebagai Basic.
-            Pelanggan Anda tetap bisa scan, tap, dan memberi ulasan.{" "}
-            <a href="#harga">Lihat perbandingan lengkap</a>.
-          </p>
         </section>
 
         <div class="pair wide">
@@ -131,19 +92,12 @@ const catatan = [
         </div>
       </div>
     </div>
-
-    <aside class="notes reveal" aria-labelledby="pk-catatan">
-      <h3 id="pk-catatan">Catatan penting</h3>
-      <ul>
-        {catatan.map((t) => <li>{t}</li>)}
-      </ul>
-    </aside>
   </div>
 </section>
 
 <style>
   .produk {
-    background: var(--paper);
+    background: var(--mid);
   }
 
   /* ── Atas: foto dan ringkasan ── */

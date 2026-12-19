@@ -38,8 +38,8 @@
 
   --r: 12px;
   --r-lg: 20px;
-  --gut: clamp(20px, 4vw, 40px);
-  --max: 1160px;
+  --gut: clamp(20px, 3vw, 32px);
+  --max: 1400px;
   --measure: 62ch;
 }
 

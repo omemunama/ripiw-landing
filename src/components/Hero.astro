@@ -1,42 +1,69 @@
 ---
 import { Image } from "astro:assets";
 import kartu from "../assets/ripiw-design-release.png";
-import { HARGA_KARTU, LINK_LYNK_KARTU } from "../config";
+import foto from "../assets/akrilik_stand.jpeg";
+import { LINK_LYNK_KARTU, waTanya } from "../config";
 ---
 <section class="hero">
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap hero-grid">
     <div class="copy">
       <h1>
-        <span>Satu kartu di kasir.</span>
-        <span class="grad">Dua cara pelanggan bersuara.</span>
+        <span>Stand QR + NFC</span>
+        <span class="grad">untuk usaha Anda</span>
       </h1>
+      <p class="sub">Mudahkan pelanggan memberi ulasan Google Maps dan masukan langsung.</p>
       <p class="lead">
-        Pelanggan menempelkan ponsel atau memindai QR, lalu memilih: menulis ulasan di Google Maps, atau
-        menyampaikan masukan langsung kepada Anda. Tanpa aplikasi, tanpa akun.
+        Letakkan di kasir atau meja. Pelanggan cukup scan QR atau tempel HP, lalu pilih menulis ulasan di
+        Google Maps atau mengirim masukan kepada Anda. Tanpa instal aplikasi atau daftar akun.
+      </p>
+      <p class="audience">
+        Cocok untuk semua usaha yang punya meja, kasir, atau ruang tunggu, mulai dari kafe, coffee shop, resto,
+        toko, klinik, barbershop, spa, hotel, bengkel, hingga layanan jasa.
       </p>
       <div class="cta">
-        <a class="btn btn-primary" href={LINK_LYNK_KARTU} rel="noopener">Beli kartu di Lynk</a>
-        <a class="btn btn-quiet" href="#cara-kerja">Lihat cara kerja</a>
+        <a class="btn btn-primary" href={LINK_LYNK_KARTU} rel="noopener">Beli Stand</a>
+        <a class="btn btn-quiet" href="#cara-kerja">Lihat Cara Kerja</a>
       </div>
-      <p class="price-note">
-        Kartu <strong class="tnum">{HARGA_KARTU}</strong> sekali bayar. Aktivasi pertama sudah termasuk bonus Plus 1 bulan.
-      </p>
+      <div class="fine">
+        <p>
+          Checkout aman via Lynk <span aria-hidden="true">·</span> Ada pertanyaan?{" "}
+          <a href={waTanya} rel="noopener">Tanya lewat WhatsApp</a>
+        </p>
+        <p>
+          Isi ulasan dan bintang sepenuhnya pilihan pelanggan. ripiw.id tidak dapat menghapus ulasan atau
+          menjamin bintang. <a href="#batas">Lihat batasan produk</a>.
+        </p>
+      </div>
     </div>
 
-    <div class="showcase" role="group" aria-roledescription="carousel" aria-label="Tampilan ripiw.id: video singkat dan contoh scan">
-      <input class="rd" type="radio" name="hero-slide" id="hs-1" aria-label="Tampilkan video 15 detik" checked />
+    <div class="showcase" role="group" aria-roledescription="carousel" aria-label="Tampilan ripiw.id: foto stand, video singkat, dan contoh scan">
+      <input class="rd" type="radio" name="hero-slide" id="hs-0" aria-label="Tampilkan foto stand" checked />
+      <input class="rd" type="radio" name="hero-slide" id="hs-1" aria-label="Tampilkan video 15 detik" />
       <input class="rd" type="radio" name="hero-slide" id="hs-2" aria-label="Tampilkan contoh scan pada stand dan ponsel" />
 
       <div class="viewport">
-        <figure class="slide s1" aria-roledescription="slide" aria-label="1 dari 2: video 15 detik">
+        <figure class="slide s0" aria-roledescription="slide" aria-label="1 dari 3: foto stand">
+          <Image
+            class="stand-photo"
+            src={foto}
+            alt="Stand akrilik A6 ripiw.id berdiri di meja kasir, berisi kartu dengan kode QR dan titik NFC"
+            widths={[480, 720, 1000]}
+            sizes="(min-width: 960px) 500px, 90vw"
+            quality={78}
+            format="webp"
+            loading="eager"
+          />
+          <figcaption class="sample-note">Stand akrilik A6 dengan QR dan NFC.</figcaption>
+        </figure>
+
+        <figure class="slide s1" aria-roledescription="slide" aria-label="2 dari 3: video 15 detik">
           <div class="reel">
             <video
-              autoplay
               playsinline
               controls
               controlslist="nodownload"
-              preload="auto"
+              preload="metadata"
               width="480"
               height="854"
               poster="/reels-poster.jpg"
@@ -48,7 +75,7 @@ import { HARGA_KARTU, LINK_LYNK_KARTU } from "../config";
           <figcaption class="sample-note">Video singkat 15 detik tentang stand ripiw.id. Tekan putar untuk menonton dengan suara.</figcaption>
         </figure>
 
-        <figure class="slide s2 scene-wrap" aria-roledescription="slide" aria-label="2 dari 2: tampilan scan">
+        <figure class="slide s2 scene-wrap" aria-roledescription="slide" aria-label="3 dari 3: tampilan scan">
           <div
             class="scene"
             role="img"
@@ -100,12 +127,11 @@ import { HARGA_KARTU, LINK_LYNK_KARTU } from "../config";
       </div>
 
       <div class="ctrl" aria-hidden="true">
-        <label class="arr prev" for="hs-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></label>
         <div class="tabs">
+          <label class="tab t0" for="hs-0">Stand</label>
           <label class="tab t1" for="hs-1">Video 15 detik</label>
           <label class="tab t2" for="hs-2">Tampilan scan</label>
         </div>
-        <label class="arr next" for="hs-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></label>
       </div>
     </div>
   </div>
@@ -138,7 +164,7 @@ import { HARGA_KARTU, LINK_LYNK_KARTU } from "../config";
   .hero {
     position: relative;
     isolation: isolate;
-    padding-block: clamp(28px, 3.6vw, 48px) clamp(40px, 5vw, 64px);
+    padding-block: clamp(28px, 3.6vw, 48px) clamp(60px, 7vw, 84px);
     overflow: hidden;
     color: #fff;
     background:
@@ -218,11 +244,11 @@ import { HARGA_KARTU, LINK_LYNK_KARTU } from "../config";
   }
 
   h1 {
-    font-size: var(--t-hero);
-    line-height: 1.02;
+    font-size: clamp(2.25rem, 1.3rem + 4.4vw, 4rem);
+    line-height: 1.04;
     font-weight: 800;
-    letter-spacing: -0.042em;
-    max-width: 17ch;
+    letter-spacing: -0.04em;
+    max-width: 20ch;
   }
 
   h1 span {
@@ -273,14 +299,54 @@ import { HARGA_KARTU, LINK_LYNK_KARTU } from "../config";
     margin-top: 4px;
   }
 
-  .price-note {
-    font-size: var(--t-sm);
-    color: #a9b8ea;
-    max-width: 44ch;
+  .sub {
+    font-size: var(--t-md);
+    font-weight: 600;
+    line-height: 1.35;
+    color: #fff;
+    max-width: 34ch;
   }
 
-  .price-note strong {
+  .audience {
+    font-size: var(--t-base);
+    color: #dfe6ff;
+    max-width: 56ch;
+    padding-left: 14px;
+    border-left: 3px solid #4f7dff;
+  }
+
+  .fine {
+    display: grid;
+    gap: 8px;
+    max-width: 60ch;
+  }
+
+  .fine p {
+    font-size: var(--t-sm);
+    color: #a9b8ea;
+  }
+
+  .fine p:first-child {
+    color: #dfe6ff;
+  }
+
+  .fine a {
     color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .stand-photo {
+    display: block;
+    width: min(100%, 500px);
+    height: auto;
+    aspect-ratio: 1790 / 2240;
+    justify-self: center;
+    border-radius: 20px;
+    object-fit: cover;
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.18),
+      0 28px 60px -24px rgb(5 10 40 / 0.8);
   }
 
   .hero .sample-note {
@@ -324,6 +390,10 @@ import { HARGA_KARTU, LINK_LYNK_KARTU } from "../config";
       visibility 0s linear 0.55s;
   }
 
+  .s0 {
+    transform: translateX(-32px);
+  }
+
   .s1 {
     container-type: inline-size;
     transform: translateX(-32px);
@@ -333,6 +403,7 @@ import { HARGA_KARTU, LINK_LYNK_KARTU } from "../config";
     transform: translateX(32px);
   }
 
+  #hs-0:checked ~ .viewport .s0,
   #hs-1:checked ~ .viewport .s1,
   #hs-2:checked ~ .viewport .s2 {
     opacity: 1;
@@ -407,66 +478,12 @@ import { HARGA_KARTU, LINK_LYNK_KARTU } from "../config";
     color: #fff;
   }
 
+  #hs-0:checked ~ .ctrl .t0,
   #hs-1:checked ~ .ctrl .t1,
   #hs-2:checked ~ .ctrl .t2 {
     background: #fff;
     color: var(--navy);
     cursor: default;
-  }
-
-  .arr {
-    position: relative;
-    flex: none;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    color: #fff;
-    background: var(--blue-2);
-    box-shadow:
-      0 0 0 1px rgb(255 255 255 / 0.3) inset,
-      0 10px 28px -8px #2563eb;
-    cursor: pointer;
-    transition: background-color 0.2s, opacity 0.2s, transform 0.2s;
-  }
-
-  .arr svg {
-    width: 22px;
-    height: 22px;
-  }
-
-  .arr:hover {
-    background: #3b74f0;
-    transform: scale(1.06);
-  }
-
-  /* Panah yang tidak berguna di slide ini diredam */
-  #hs-1:checked ~ .ctrl .prev,
-  #hs-2:checked ~ .ctrl .next {
-    background: transparent;
-    box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.28);
-    opacity: 0.45;
-    cursor: default;
-    transform: none;
-  }
-
-  /* Cincin berdenyut di panah yang perlu ditekan */
-  #hs-1:checked ~ .ctrl .next::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    border: 2px solid #8fb0ff;
-    opacity: 0;
-  }
-
-  #hs-1:focus-visible ~ .ctrl .t1,
-  #hs-1:focus-visible ~ .ctrl .prev,
-  #hs-2:focus-visible ~ .ctrl .t2,
-  #hs-2:focus-visible ~ .ctrl .next {
-    outline: 3px solid #fff;
-    outline-offset: 3px;
   }
 
   .scene-wrap {
@@ -731,15 +748,6 @@ import { HARGA_KARTU, LINK_LYNK_KARTU } from "../config";
       animation-delay: 1.7s;
     }
 
-    /* Di slide pertama, panah ke depan menonjol: cincin berdenyut dan chevron bergerak pelan */
-    #hs-1:checked ~ .ctrl .next::after {
-      animation: arrow-ping 2s ease-out infinite;
-    }
-
-    #hs-1:checked ~ .ctrl .next svg {
-      animation: nudge-r 1.2s ease-in-out infinite;
-    }
-
     .grad {
       animation: shimmer 9s linear infinite;
     }
@@ -770,6 +778,10 @@ import { HARGA_KARTU, LINK_LYNK_KARTU } from "../config";
       animation-delay: 0.05s;
     }
 
+    .copy .sub {
+      animation-delay: 0.12s;
+    }
+
     .copy .lead {
       animation-delay: 0.2s;
     }
@@ -778,8 +790,12 @@ import { HARGA_KARTU, LINK_LYNK_KARTU } from "../config";
       animation-delay: 0.32s;
     }
 
-    .copy .price-note {
-      animation-delay: 0.42s;
+    .copy .audience {
+      animation-delay: 0.27s;
+    }
+
+    .copy .fine {
+      animation-delay: 0.5s;
     }
 
     .showcase {
@@ -788,25 +804,6 @@ import { HARGA_KARTU, LINK_LYNK_KARTU } from "../config";
 
     #hs-2:checked ~ .viewport .page {
       animation: light 0.5s ease-out 1.4s both;
-    }
-  }
-
-  @keyframes arrow-ping {
-    0% {
-      transform: scale(1);
-      opacity: 0.9;
-    }
-
-    80%,
-    100% {
-      transform: scale(1.7);
-      opacity: 0;
-    }
-  }
-
-  @keyframes nudge-r {
-    50% {
-      transform: translateX(4px);
     }
   }
 
@@ -891,25 +888,64 @@ import { HARGA_KARTU, LINK_LYNK_KARTU } from "../config";
       font-size: var(--t-sm);
     }
 
-    .arr {
-      width: 52px;
-      height: 52px;
+  }
+
+  /* Di layar sempit, galeri (foto, video, tampilan scan) tampil tepat di bawah subjudul */
+  @media (max-width: 959px) {
+    .hero-grid {
+      gap: 24px;
+      justify-items: start;
     }
 
-    .arr svg {
-      width: 26px;
-      height: 26px;
+    .copy {
+      display: contents;
+    }
+
+    .copy h1 {
+      order: 1;
+    }
+
+    .copy .sub {
+      order: 2;
+    }
+
+    .showcase {
+      order: 3;
+      margin-block: 4px;
+    }
+
+    .copy .lead,
+    .copy .audience,
+    .copy .cta,
+    .copy .fine {
+      order: 4;
     }
   }
 
   @media (min-width: 960px) {
     .hero-grid {
-      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-      gap: 56px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 40px;
     }
 
+    /* Teks rapat ke kiri dan galeri rapat ke kanan, jarak di tengah dibiarkan selebar mungkin */
+    .copy {
+      max-width: 640px;
+      gap: 20px;
+    }
+
+    .hero {
+      padding-block: 32px 72px;
+    }
+
+    /* Ukuran galeri ikut tinggi layar supaya strip ringkasan di bawah hero ikut terlihat tanpa scroll */
     .showcase {
       justify-self: end;
+      max-width: min(clamp(420px, 38vw, 640px), max(380px, calc((100vh - 408px) / 1.07)));
+    }
+
+    .stand-photo {
+      width: min(100%, 500px, max(280px, calc((100vh - 408px) * 0.8)));
     }
   }
 </style>

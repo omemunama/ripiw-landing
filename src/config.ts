@@ -6,7 +6,7 @@
 /** Nomor WhatsApp admin, format internasional tanpa "+" atau spasi, misalnya 6281234567890. */
 export const NOMOR_WA_ADMIN = "6289501890130";
 
-/** Tautan produk "Kartu ripiw.id" (paket Basic) di Lynk.id. Isi dengan URL produk Lynk Anda. */
+/** Tautan produk stand ripiw.id (paket Basic) di Lynk.id. Isi dengan URL produk Lynk Anda. */
 export const LINK_LYNK_KARTU = "https://lynk.id/ripiw/v1qp5qjnl8g0";
 
 /** Tautan produk perpanjangan Plus di Lynk.id. Isi dengan URL produk Lynk Anda. */
@@ -22,7 +22,11 @@ export const EMAIL_KONTAK = "ripiw.admin@gmail.com";
 export const SITE_URL = "https://ripiw.id";
 export const APP_URL = "https://app.ripiw.id";
 
-const PESAN_BELI = "Halo admin ripiw.id, saya ingin membeli kartu ripiw.id untuk usaha saya.";
+const PESAN_BELI = "Halo admin ripiw.id, saya ingin membeli stand ripiw.id (QR dan NFC) untuk usaha saya.";
+const PESAN_TANYA = "Halo admin ripiw.id, saya ingin bertanya tentang stand ripiw.id (QR dan NFC) untuk usaha saya.";
 
-/** Tautan WhatsApp ke admin dengan pesan pembuka. */
+/** Tautan WhatsApp ke admin dengan pesan pembuka untuk membeli. */
 export const waBeli = `https://wa.me/${NOMOR_WA_ADMIN}?text=${encodeURIComponent(PESAN_BELI)}`;
+
+/** Tautan WhatsApp ke admin dengan pesan pembuka untuk bertanya. */
+export const waTanya = `https://wa.me/${NOMOR_WA_ADMIN}?text=${encodeURIComponent(PESAN_TANYA)}`;

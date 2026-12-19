@@ -8,98 +8,105 @@ import Highlights from "../components/Highlights.astro";
 import Demo from "../components/Demo.astro";
 import PanduanAktivasi from "../components/PanduanAktivasi.astro";
 import Produk from "../components/Produk.astro";
-import { HARGA_KARTU, HARGA_PLUS, LINK_LYNK_KARTU, LINK_LYNK_PLUS } from "../config";
+import { HARGA_KARTU, HARGA_PLUS, LINK_LYNK_KARTU, LINK_LYNK_PLUS, waTanya } from "../config";
 
 const steps = [
   {
-    t: "Pasang kartu",
-    d: "Kartu sudah dicetak dengan QR dan chip NFC. Letakkan di kasir atau di meja.",
+    t: "Scan atau tempel",
+    d: "Arahkan kamera HP ke kode QR di stand, atau tempel HP ke stand kalau HP-nya punya NFC. Tidak perlu aplikasi.",
   },
   {
-    t: "Aktifkan sekali",
-    d: "Pindai kartu untuk pertama kali, tempel tautan Google Maps toko Anda, lalu masukkan PIN dari kartu. Sejak itu, kartu tersebut menjadi halaman ulasan toko Anda.",
+    t: "Pilih",
+    d: "Muncul satu halaman dengan dua pilihan: \"Beri Ulasan di Google Maps\" atau \"Ada kendala atau masukan?\". Keduanya sama besar, pelanggan bebas memilih.",
   },
   {
-    t: "Pelanggan memilih",
-    d: "Menulis ulasan di Google Maps, atau mengirim masukan pribadi: kategori, pesan, serta nama dan WhatsApp bila mau.",
+    t: "Selesai",
+    d: "Ulasan ditulis di Google Maps seperti biasa. Kendala dan masukan langsung dikirim ke Anda lewat Telegram dan dasbor. Nama dan nomor WhatsApp boleh dikosongkan.",
   },
-  {
-    t: "Anda menanggapi",
-    d: "Masukan baru masuk ke Telegram Anda. Buka dasbor untuk membaca, menghubungi pelanggan lewat WhatsApp bila diizinkan, lalu menandai selesai.",
-  },
+];
+
+const bisa = [
+  "Memudahkan pelanggan membuka halaman ulasan Google Maps usaha Anda, cukup scan atau tempel HP.",
+  "Memberi pelanggan jalur masukan pribadi. Pesannya sampai ke Telegram dan dasbor Anda.",
+  "Menampilkan dua pilihan yang sama untuk semua pelanggan, tanpa memilah siapa yang puas.",
+  "Bekerja tanpa aplikasi dan tanpa akun untuk pelanggan.",
+  "Dipindah ke tempat lain dengan PIN, kalau Anda membuka cabang atau pindah usaha.",
+];
+
+const tidakBisa = [
+  "Menghapus, menyembunyikan, atau mengubah ulasan di Google, termasuk ulasan bintang 1.",
+  "Menjamin jumlah ulasan atau bintang tertentu.",
+  "Memilah pelanggan atau hanya mengarahkan yang puas ke Google.",
+  "Memberi imbalan, diskon, atau hadiah untuk ulasan.",
+  "Membuatkan profil Google Maps. Usaha Anda harus sudah punya profil.",
+  "Membuat pelanggan mau memindai. Stand hanya membuat langkahnya lebih singkat.",
 ];
 
 const faq = [
   {
-    q: "Apakah pelanggan perlu mengunduh aplikasi?",
-    a: "<p>Tidak. Halaman ulasan terbuka langsung di peramban ponsel saat pelanggan menempelkan ponsel ke kartu atau memindai QR. Ponsel tanpa NFC tetap bisa memakai QR.</p>",
+    q: "Apakah ulasan bintang 1 bisa dihapus lewat ripiw.id?",
+    a: "<p>Tidak. Ulasan ditulis oleh pelanggan dan dikelola oleh Google, bukan oleh ripiw.id. Kami tidak bisa menghapus, menyembunyikan, atau mengubah ulasan, termasuk yang bintangnya rendah. Jika ada ulasan yang menurut Anda melanggar aturan Google, pemilik usaha dapat melaporkannya lewat Google Business Profile, dan Google yang memutuskan.</p><p>ripiw.id menyediakan jalur masukan pribadi bagi pelanggan yang ingin bicara langsung kepada Anda. Itu pilihan tambahan, bukan pengganti ulasan. Pelanggan tetap bebas menulis ulasan di Google.</p>",
   },
   {
-    q: "Apakah saya perlu membuat akun?",
-    a: "<p>Tidak. Anda masuk ke dasbor dengan kode kartu dan PIN. Tidak perlu email atau kata sandi.</p>",
-  },
-  {
-    q: "Bagaimana jika saya lupa PIN?",
-    a: "<p>Hubungi admin. Admin akan membuatkan PIN baru untuk kartu Anda.</p>",
-  },
-  {
-    q: "Apakah kartu bisa dipindah ke toko lain?",
-    a: "<p>Bisa. Ganti tautan Google Maps-nya dengan PIN, lalu kartu yang sama menjadi halaman ulasan untuk tempat yang baru.</p>",
-  },
-  {
-    q: "Apa yang terjadi jika masa Plus habis?",
-    a: "<p>Kartu turun ke paket Basic dan tetap berfungsi. Halaman pelanggan tidak pernah dibatasi dan notifikasi Telegram tetap dikirim. Dasbor menampilkan masukan 7 hari terakhir. Masukan yang lebih lama tidak ditampilkan dan tidak dapat dilihat, tetapi tetap tersimpan dan terlihat lagi saat Plus aktif.</p>",
-  },
-  {
-    q: "Apakah data pelanggan aman?",
-    a: '<p>Masukan hanya dikirim ke pengelola toko yang kartunya dipindai. ripiw.id tidak menjual data dan tidak memakainya untuk iklan, dan alamat IP tidak disimpan dalam bentuk asli. Rinciannya ada di <a href="/privasi">kebijakan privasi</a>.</p>',
+    q: "Apakah ripiw.id menjamin bintang atau jumlah ulasan?",
+    a: "<p>Tidak. Stand hanya memudahkan pelanggan membuka halaman ulasan. Mau menulis atau tidak, dan berapa bintangnya, sepenuhnya keputusan pelanggan. Jumlah ulasan juga bergantung pada seberapa banyak pelanggan yang memindai stand.</p>",
   },
   {
     q: "Apakah ini melanggar aturan Google?",
-    a: "<p>ripiw.id dirancang agar tidak memilah pelanggan. Semua orang yang memindai kartu melihat dua pilihan yang sama, dengan ukuran dan letak yang sama. Tidak ada pertanyaan \"puas atau tidak\" sebelum pilihan muncul, dan tidak ada imbalan, diskon, atau hadiah untuk ulasan. Masukan pribadi adalah jalur tambahan, bukan pengganti ulasan Google. Ulasan sepenuhnya tunduk pada kebijakan Google, jadi pastikan Anda juga tidak menjanjikan imbalan atau meminta bintang tertentu saat mengajak pelanggan memindai kartu.</p>",
+    a: "<p>ripiw.id dirancang agar tidak memilah pelanggan. Semua orang yang memindai stand melihat dua pilihan yang sama, dengan ukuran dan letak yang sama. Tidak ada pertanyaan \"puas atau tidak\" sebelum pilihan muncul, dan tidak ada imbalan, diskon, atau hadiah untuk ulasan. Masukan pribadi adalah jalur tambahan, bukan pengganti ulasan Google. Ulasan sepenuhnya tunduk pada kebijakan Google, jadi pastikan Anda juga tidak menjanjikan imbalan atau meminta bintang tertentu saat mengajak pelanggan memindai stand.</p>",
+  },
+  {
+    q: "Apakah pelanggan perlu mengunduh aplikasi atau membuat akun?",
+    a: "<p>Tidak. Halaman ulasan terbuka langsung di peramban ponsel saat pelanggan memindai QR atau menempelkan ponsel ke stand.</p>",
+  },
+  {
+    q: "Bagaimana dengan HP tanpa NFC?",
+    a: "<p>Tetap bisa. Pelanggan cukup memindai QR dengan kamera HP. NFC hanya jalan pintas tambahan untuk HP yang mendukungnya.</p>",
+  },
+  {
+    q: "Apa yang perlu saya siapkan untuk memakainya?",
+    a: "<p>Usaha Anda harus sudah punya profil di Google Maps, karena stand mengarahkan pelanggan ke halaman ulasan profil itu. ripiw.id tidak membuatkan profilnya. Disarankan juga memasang Telegram untuk menerima kabar setiap ada masukan baru. Tanpa Telegram, masukan tetap bisa dibaca di dasbor.</p>",
+  },
+  {
+    q: "Bagaimana cara masuk ke dasbor? Bagaimana jika lupa PIN?",
+    a: "<p>Anda masuk dengan kode kartu dan PIN, tanpa email atau kata sandi. Jika lupa PIN, hubungi admin. Admin akan membuatkan PIN baru untuk stand Anda.</p>",
+  },
+  {
+    q: "Apakah stand bisa dipindah ke usaha lain?",
+    a: "<p>Bisa. Ganti tautan Google Maps-nya dengan PIN, lalu stand yang sama menjadi halaman ulasan untuk tempat yang baru.</p>",
+  },
+  {
+    q: "Apa yang terjadi jika masa Plus habis?",
+    a: "<p>Stand turun ke paket Basic dan tetap berfungsi. Halaman pelanggan tidak pernah dibatasi dan notifikasi Telegram tetap dikirim. Dasbor menampilkan masukan 7 hari terakhir. Masukan yang lebih lama tidak ditampilkan, tetapi tetap tersimpan dan terlihat lagi saat Plus aktif.</p>",
+  },
+  {
+    q: "Apakah data pelanggan aman?",
+    a: '<p>Masukan hanya dikirim ke pengelola usaha yang standnya dipindai. ripiw.id tidak menjual data dan tidak memakainya untuk iklan, dan alamat IP tidak disimpan dalam bentuk asli. Rinciannya ada di <a href="/privasi">kebijakan privasi</a>.</p>',
   },
   {
     q: "Bagaimana cara membeli?",
-    a: "<p>Beli kartu lewat Lynk.id; pembayaran dan pengiriman diproses di sana. Perpanjangan Plus juga lewat Lynk: tulis kode kartu Anda di catatan pesanan, lalu admin mengaktifkan paketnya secara manual. Ada pertanyaan sebelum membeli? Hubungi admin lewat WhatsApp.</p>",
+    a: "<p>Beli stand lewat Lynk.id; pembayaran dan pengiriman diproses di sana. Perpanjangan Plus juga lewat Lynk: tulis kode kartu Anda di catatan pesanan, lalu admin mengaktifkan paketnya secara manual. Ada pertanyaan sebelum membeli? Hubungi admin lewat WhatsApp.</p>",
   },
 ];
 ---
 <Base
-  title="ripiw.id — Kartu NFC & QR untuk ulasan Google dan masukan pelanggan"
-  description="Kartu NFC dan QR untuk kasir. Pelanggan memilih menulis ulasan di Google Maps atau mengirim masukan langsung ke pemilik. Tanpa aplikasi, tanpa akun. Kartu Rp50.000 sekali bayar."
+  title="ripiw.id — Stand QR & NFC untuk ulasan Google Maps dan masukan pelanggan"
+  description="Stand akrilik QR dan NFC untuk kasir. Pelanggan scan atau tempel HP untuk menulis ulasan di Google Maps atau mengirim masukan ke pemilik. Tanpa aplikasi. Rp50.000 sekali bayar."
 >
   <Hero />
   <Highlights />
+
   <Demo />
 
-  <!-- Masalah -->
+  <!-- Kenapa jalurnya dipendekkan -->
   <section class="section problem" aria-labelledby="masalah-judul">
     <div class="wrap">
-      <h2 id="masalah-judul" class="problem-title reveal">Pelanggan pulang membawa pendapat. Anda tidak mendengarnya.</h2>
-      <p class="lead problem-lead reveal">Bukan karena mereka tidak mau bicara. Jalurnya yang terlalu panjang.</p>
-
-      <div class="problem-grid">
-        <article class="pcard reveal">
-          <span class="pcard-ico blue"><Icon n="pin" fill size={26} /></span>
-          <h3>Yang puas lupa menulis.</h3>
-          <p class="mut">
-            Setelah membayar, orang ingin segera pulang. Membuka Maps, mencari nama toko Anda, lalu menulis
-            terasa terlalu repot. Padahal calon pelanggan membaca ulasan sebelum memutuskan mampir, dan Google
-            ikut mempertimbangkan jumlah serta kualitas ulasan saat mengurutkan tempat di Maps dan pencarian
-            lokal. Usaha yang jarang diulas bisa kalah terlihat dari pesaing yang ulasannya rutin masuk.
-          </p>
-        </article>
-        <article class="pcard reveal r2">
-          <span class="pcard-ico green"><Icon n="headset" size={26} /></span>
-          <h3>Yang kecewa diam saja.</h3>
-          <p class="mut">
-            Antrean yang lama, layanan yang kurang pas, atau hal kecil yang mengganggu jarang disampaikan di
-            kasir. Mereka pergi tanpa bilang apa-apa. Keluhan itu tidak hilang: ia diceritakan ke orang lain
-            atau ditulis di tempat yang bisa dibaca semua orang, dan Anda baru tahu setelah terlambat. Dengan
-            jalur masukan, mereka punya tempat bicara langsung kepada Anda selagi masih bisa diperbaiki.
-          </p>
-        </article>
-      </div>
+      <h2 id="masalah-judul" class="problem-title reveal">Kenapa jalurnya perlu dipendekkan</h2>
+      <p class="lead problem-lead reveal">
+        Setelah membayar, orang ingin segera pulang. Membuka Maps, mencari nama usaha Anda, lalu menulis terasa
+        repot, jadi banyak pelanggan yang puas tidak menulis apa-apa. Yang kecewa pun sering diam di kasir.
+        Stand ini memendekkan jalurnya: satu tempelan, lalu pilih.
+      </p>
 
       <div class="path reveal" role="group" aria-labelledby="path-judul">
         <p class="path-title" id="path-judul">Dari kasir ke halaman ulasan</p>
@@ -123,14 +130,14 @@ const faq = [
     </div>
   </section>
 
-  <!-- Cara kerja -->
+  <!-- Cara kerja (sisi pelanggan) -->
   <section class="section how" id="cara-kerja" aria-labelledby="cara-judul">
     <div class="wrap">
       <div class="section-head reveal">
-        <h2 id="cara-judul">Cara kerja</h2>
-        <p class="lead">Empat langkah, dari kartu di kasir sampai masukan di ponsel Anda.</p>
+        <h2 id="cara-judul">Begini cara pelanggan memakainya</h2>
+        <p class="lead">Tiga langkah singkat, tanpa aplikasi dan tanpa daftar akun.</p>
       </div>
-      <ol class="steps">
+      <ol class="steps three">
         {steps.map((s, i) => (
           <li class="reveal">
             <span class="num tnum" aria-hidden="true">{i + 1}</span>
@@ -139,58 +146,25 @@ const faq = [
           </li>
         ))}
       </ol>
-      <PanduanAktivasi />
+      <p class="steps-note reveal">Isi ulasan dan bintangnya selalu ditentukan sendiri oleh pelanggan.</p>
     </div>
   </section>
 
-  <!-- Dua pilihan setara -->
-  <section class="section equal" aria-labelledby="setara-judul">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <h2 id="setara-judul">Dua pilihan yang sama untuk setiap pelanggan.</h2>
-        <p class="lead">
-          ripiw.id tidak menebak siapa yang puas dan siapa yang tidak. Setiap orang yang memindai kartu
-          melihat dua pilihan dengan ukuran dan letak yang sama. Masukan pribadi adalah jalur tambahan
-          bagi yang ingin bicara langsung kepada pemilik, bukan pengganti ulasan.
-        </p>
-      </div>
-
-      <div class="split reveal">
-        <div class="half">
-          <span class="half-ico blue"><Icon n="pin" fill size={26} /></span>
-          <h3>Beri Ulasan di Google Maps</h3>
-          <p class="mut">
-            Pelanggan diarahkan ke halaman Google Maps toko Anda. Isi dan bintangnya ditulis sendiri oleh
-            pelanggan, dan tampil di Google seperti ulasan lainnya.
-          </p>
-        </div>
-        <div class="or" aria-hidden="true"><span>atau</span></div>
-        <div class="half">
-          <span class="half-ico green"><Icon n="headset" size={26} /></span>
-          <h3>Ada kendala atau masukan?</h3>
-          <p class="mut">
-            Pesan dikirim langsung ke pengelola toko, masuk ke dasbor dan Telegram. Nama dan nomor WhatsApp
-            boleh dikosongkan.
-          </p>
-        </div>
-      </div>
-
-      <ul class="promises reveal">
-        <li><Icon n="check" size={20} /> Semua pelanggan melihat dua pilihan yang sama.</li>
-        <li><Icon n="check" size={20} /> Tidak ada imbalan, diskon, atau hadiah untuk ulasan.</li>
-        <li><Icon n="check" size={20} /> Masukan pribadi tidak menggantikan atau menyembunyikan ulasan.</li>
-        <li><Icon n="check" size={20} /> Pelanggan yang tidak puas tetap bebas menulis ulasan di Google. Kami tidak mengarahkan mereka menjauh dari Maps.</li>
-      </ul>
-    </div>
-  </section>
+  <!-- Produk -->
+  <Produk />
 
   <!-- Untuk pemilik -->
   <section class="section owner" aria-labelledby="pemilik-judul">
-    <div class="wrap owner-grid">
-      <div>
-        <div class="section-head reveal">
-          <h2 id="pemilik-judul">Masukan pelanggan sampai ke ponsel Anda.</h2>
-        </div>
+    <div class="wrap">
+      <div class="owner-grid">
+        <div>
+          <div class="section-head reveal">
+            <h2 id="pemilik-judul">Dari stand ke ponsel Anda.</h2>
+            <p class="lead">
+              Aktifkan stand sekali: pindai, tempel tautan Google Maps usaha Anda, lalu buat PIN. Setelah itu
+              masukan pelanggan sampai ke Telegram dan dasbor.
+            </p>
+          </div>
         <dl class="features reveal">
           <div>
             <dt>Notifikasi Telegram</dt>
@@ -218,7 +192,7 @@ const faq = [
             </dd>
           </div>
         </dl>
-      </div>
+        </div>
 
       <figure class="mock reveal r2">
         <div class="tg" aria-label="Contoh notifikasi Telegram" role="img">
@@ -256,23 +230,28 @@ const faq = [
         </div>
         <figcaption class="sample-note">Contoh tampilan dengan data rekaan, bukan data pelanggan sungguhan.</figcaption>
       </figure>
+      </div>
     </div>
   </section>
 
-  <!-- Produk -->
-  <Produk />
+  <!-- Panduan video aktivasi -->
+  <section class="section guide-sec" aria-label="Panduan video mengaktifkan stand">
+    <div class="wrap">
+      <PanduanAktivasi />
+    </div>
+  </section>
 
   <!-- Harga -->
   <section class="section pricing" id="harga" aria-labelledby="harga-judul">
     <div class="wrap">
       <div class="section-head reveal">
         <h2 id="harga-judul">Harga</h2>
-        <p class="lead">Bayar kartunya sekali. Plus opsional, dan kartu tetap berfungsi tanpa Plus.</p>
+        <p class="lead">Bayar stand sekali. Plus opsional, dan stand tetap berfungsi tanpa Plus.</p>
       </div>
 
       <div class="plans">
         <article class="plan plan-card reveal" aria-labelledby="p-kartu">
-          <h3 id="p-kartu">Kartu ripiw.id (paket Basic)</h3>
+          <h3 id="p-kartu">Stand ripiw.id (paket Basic)</h3>
           <p class="amount tnum">{HARGA_KARTU}</p>
           <p class="per">sekali bayar</p>
           <ul>
@@ -289,7 +268,7 @@ const faq = [
           <ul>
             <li>Perpanjang lewat Lynk, tulis kode kartu di catatan pesanan, lalu admin mengaktifkannya</li>
             <li>Analisis AI, laporan harian, dan riwayat tanpa batas</li>
-            <li>Setelah masa Plus habis, kartu turun ke Basic, tidak mati</li>
+            <li>Setelah masa Plus habis, stand turun ke Basic, tidak mati</li>
           </ul>
         </article>
       </div>
@@ -299,11 +278,42 @@ const faq = [
 
       <div class="pricing-cta reveal">
         <div class="cta-row">
-          <a class="btn btn-primary" href={LINK_LYNK_KARTU} rel="noopener">Beli kartu di Lynk</a>
+          <a class="btn btn-primary" href={LINK_LYNK_KARTU} rel="noopener">Beli di Lynk</a>
           <a class="btn btn-quiet" href={LINK_LYNK_PLUS} rel="noopener">Perpanjang Plus</a>
+          <a class="btn btn-quiet" href={waTanya} rel="noopener">Tanya lewat WhatsApp</a>
         </div>
         <p class="mut">Pembayaran dan pengiriman lewat Lynk.id. Paket Plus diaktifkan admin setelah pembayaran diterima.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- Batasan produk -->
+  <section class="section limits" id="batas" aria-labelledby="batas-judul">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <h2 id="batas-judul">Apa yang bisa dan tidak bisa dilakukan stand ini</h2>
+        <p class="lead">Supaya tidak ada salah paham sebelum Anda membeli.</p>
+      </div>
+
+      <div class="limit-grid">
+        <article class="limit-card can reveal" aria-labelledby="bisa-judul">
+          <h3 id="bisa-judul"><Icon n="check" size={22} /> Yang bisa</h3>
+          <ul>
+            {bisa.map((t) => <li>{t}</li>)}
+          </ul>
+        </article>
+        <article class="limit-card cannot reveal r2" aria-labelledby="tidak-judul">
+          <h3 id="tidak-judul"><span class="x" aria-hidden="true">×</span> Yang tidak bisa</h3>
+          <ul>
+            {tidakBisa.map((t) => <li>{t}</li>)}
+          </ul>
+        </article>
+      </div>
+
+      <p class="limit-foot reveal">
+        Pelanggan yang kurang puas tetap bebas menulis ulasan di Google. ripiw.id tidak mengarahkan mereka
+        menjauh dari Maps.
+      </p>
     </div>
   </section>
 
@@ -319,10 +329,13 @@ const faq = [
   <section class="final" aria-labelledby="akhir-judul">
     <div class="wrap final-in">
       <div>
-        <h2 id="akhir-judul">Siap memasang kartu di kasir Anda?</h2>
-        <p>Pesan lewat Lynk.id. Kartu {HARGA_KARTU} sekali bayar, sudah termasuk bonus Plus 1 bulan.</p>
+        <h2 id="akhir-judul">Pasang stand di kasir Anda.</h2>
+        <p>Pesan lewat Lynk.id, atau tanya dulu lewat WhatsApp. {HARGA_KARTU} sekali bayar, sudah termasuk bonus Plus 1 bulan.</p>
       </div>
-      <a class="btn btn-light" href={LINK_LYNK_KARTU} rel="noopener">Beli kartu di Lynk</a>
+      <div class="final-cta">
+        <a class="btn btn-light" href={LINK_LYNK_KARTU} rel="noopener">Beli di Lynk</a>
+        <a class="btn btn-ghost" href={waTanya} rel="noopener">Tanya lewat WhatsApp</a>
+      </div>
     </div>
   </section>
 </Base>
@@ -335,69 +348,13 @@ const faq = [
   }
 
   .problem-title {
-    max-width: 20ch;
+    max-width: 24ch;
     margin-bottom: 18px;
   }
 
   .problem-lead {
+    max-width: 62ch;
     margin-bottom: clamp(32px, 5vw, 52px);
-    font-weight: 600;
-    color: var(--ink);
-  }
-
-  .problem-grid {
-    display: grid;
-    gap: 20px;
-  }
-
-  .pcard {
-    display: grid;
-    gap: 12px;
-    align-content: start;
-    padding: clamp(24px, 3.5vw, 36px);
-    border-radius: var(--r-lg);
-    background: var(--paper);
-    border: 1px solid var(--line);
-    transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.2s;
-  }
-
-  .pcard:hover {
-    transform: translateY(-4px);
-    border-color: var(--blue-2);
-  }
-
-  .pcard h3 {
-    font-size: var(--t-lg);
-  }
-
-  .pcard p {
-    max-width: 44ch;
-  }
-
-  .pcard-ico {
-    width: 56px;
-    height: 56px;
-    border-radius: 16px;
-    display: grid;
-    place-items: center;
-    margin-bottom: 6px;
-  }
-
-  .pcard-ico.blue {
-    background: #eff6ff;
-    color: #2563eb;
-  }
-
-  .pcard-ico.green {
-    background: #ecfdf5;
-    color: #059669;
-  }
-
-  @media (min-width: 760px) {
-    .problem-grid {
-      grid-template-columns: 1fr 1fr;
-      gap: 28px;
-    }
   }
 
   /* Jalur panjang diganti satu tempelan */
@@ -695,10 +652,19 @@ const faq = [
     box-shadow: 0 0 0 6px var(--sec);
   }
 
+  .steps-note {
+    margin-top: 32px;
+    font-weight: 600;
+  }
+
   @media (min-width: 900px) {
     .steps {
       grid-template-columns: repeat(4, 1fr);
       gap: 32px;
+    }
+
+    .steps.three {
+      grid-template-columns: repeat(3, 1fr);
     }
 
     .steps li {
@@ -728,114 +694,120 @@ const faq = [
     }
   }
 
-  /* ── Dua pilihan setara ── */
-  .equal {
-    background: var(--mid);
+  /* ── Batasan produk ── */
+  .limits {
+    background: var(--surf);
   }
 
-  .split {
+  .limit-grid {
     display: grid;
-    background: var(--surf);
+    gap: 20px;
+  }
+
+  .limit-card {
+    display: grid;
+    gap: 18px;
+    align-content: start;
+    padding: clamp(24px, 3.5vw, 36px);
     border-radius: var(--r-lg);
+    background: var(--paper);
     border: 1px solid var(--line);
   }
 
-  .half {
+  .limit-card h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: var(--t-lg);
+  }
+
+  .limit-card ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: grid;
     gap: 14px;
-    align-content: start;
-    padding: clamp(28px, 4vw, 48px);
   }
 
-  .half p {
-    max-width: 40ch;
+  .limit-card li {
+    position: relative;
+    padding-left: 30px;
+    color: var(--ink);
   }
 
-  .half-ico {
-    transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
-    width: 56px;
-    height: 56px;
-    border-radius: 16px;
+  .limit-card li::before {
+    position: absolute;
+    left: 0;
+    top: 0.05em;
+    width: 20px;
+    height: 20px;
     display: grid;
     place-items: center;
-    margin-bottom: 6px;
+    border-radius: 50%;
+    font-size: 0.8rem;
+    font-weight: 800;
+    line-height: 1;
   }
 
-  .half-ico.blue {
-    background: #eff6ff;
-    color: var(--blue-2);
+  .can h3 {
+    color: var(--ok);
   }
 
-  .half-ico.green {
+  .can li::before {
+    content: "✓";
     background: var(--ok-c);
     color: var(--ok);
   }
 
-  .half:hover .half-ico {
-    transform: scale(1.12) rotate(-6deg);
+  .cannot h3 {
+    color: #b42318;
   }
 
-  .or {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding-inline: clamp(28px, 4vw, 48px);
-    color: var(--mut);
-    font-weight: 700;
-    font-size: var(--t-sm);
+  .x {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fee4e2;
+    font-size: 1.1rem;
+    line-height: 1;
   }
 
-  .or::before,
-  .or::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: var(--line);
+  .cannot li::before {
+    content: "×";
+    background: #fee4e2;
+    color: #b42318;
+    font-size: 1.05rem;
   }
 
-  @media (min-width: 760px) {
-    .split {
-      grid-template-columns: 1fr auto 1fr;
-    }
-
-    .or {
-      flex-direction: column;
-      padding: 32px 0;
-    }
-
-    .or::before,
-    .or::after {
-      width: 1px;
-      height: auto;
-    }
-  }
-
-  .promises {
-    list-style: none;
-    margin: 32px 0 0;
-    padding: 0;
-    display: grid;
-    gap: 12px 32px;
+  .limit-foot {
+    margin-top: 28px;
+    max-width: 62ch;
     font-weight: 600;
   }
 
-  .promises li {
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
-  }
-
-  .promises svg {
-    flex: none;
-    margin-top: 0.2em;
-    color: var(--ok);
-  }
-
-  @media (min-width: 900px) {
-    .promises {
-      grid-template-columns: repeat(3, auto);
-      justify-content: start;
+  @media (min-width: 860px) {
+    .limit-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
     }
+  }
+
+  /* ── Untuk pemilik dan panduan aktivasi: satu blok putih ── */
+  .owner,
+  .guide-sec {
+    background: var(--surf);
+  }
+
+  .owner {
+    padding-bottom: 0;
+  }
+
+  /* flow-root menahan margin atas panduan agar tetap di dalam blok putih, bukan bocor jadi pita */
+  .guide-sec {
+    display: flow-root;
+    padding-top: 0;
   }
 
   /* ── Untuk pemilik ── */
@@ -1051,8 +1023,7 @@ const faq = [
 
   /* ── Harga ── */
   .pricing {
-    background: var(--surf);
-    border-top: 1px solid var(--mid);
+    background: var(--mid);
   }
 
   .plans {
@@ -1213,6 +1184,12 @@ const faq = [
     margin-top: 36px;
   }
 
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
   .pricing-cta p {
     font-size: var(--t-sm);
   }
@@ -1270,6 +1247,22 @@ const faq = [
   .final p {
     color: #dbe4fd;
     max-width: 48ch;
+  }
+
+  .final-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .btn-ghost {
+    color: #fff;
+    border: 1.5px solid rgb(255 255 255 / 0.55);
+  }
+
+  .btn-ghost:hover {
+    background: rgb(255 255 255 / 0.12);
+    border-color: #fff;
   }
 
   .btn-light {
