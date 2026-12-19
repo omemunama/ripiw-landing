@@ -1,6 +1,6 @@
 # ripiw-landing
 
-Situs statis `ripiw.id`: landing page (`/`) dan kebijakan privasi (`/privasi`). Astro, CSS biasa (animasi juga CSS murni), tanpa JavaScript di peramban, tanpa font atau skrip pihak ketiga, tanpa cookie.
+Situs statis `ripiw.id`: landing page (`/`) dan kebijakan privasi (`/privasi`). Astro, CSS biasa (animasi juga CSS murni), hanya satu skrip kecil milik sendiri (`public/video-guard.js`, menonaktifkan klik kanan pada video), tanpa font atau skrip pihak ketiga, tanpa cookie.
 
 Aplikasinya (Worker, dasbor, basis data) ada di repo terpisah `../ripiw`.
 
