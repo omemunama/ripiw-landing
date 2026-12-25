@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import Icon from "./Icon.astro";
 import kartu from "../assets/ripiw-design-release.png";
 import foto from "../assets/akrilik_stand.jpeg";
 import { LINK_LYNK_KARTU, waTanya } from "../config";
@@ -8,14 +9,17 @@ import { LINK_LYNK_KARTU, waTanya } from "../config";
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap hero-grid">
     <div class="copy">
+      <a class="policy-badge" href="#tanya">
+        <Icon n="shield" size={18} /> Aman Kebijakan Google (Tanpa Review Gating)
+      </a>
       <h1>
-        <span>Stand QR + NFC</span>
-        <span class="grad">untuk usaha Anda</span>
+        <span>Pelanggan mudah beri ulasan,</span>
+        <span class="grad">Anda dapat masukan langsung.</span>
       </h1>
-      <p class="sub">Mudahkan pelanggan memberi ulasan Google Maps dan masukan langsung.</p>
+      <p class="sub">Stand QR + NFC untuk usaha Anda, siap dipajang di kasir atau meja.</p>
       <p class="lead">
-        Letakkan di kasir atau meja. Pelanggan cukup scan QR atau tempel HP, lalu pilih menulis ulasan di
-        Google Maps atau mengirim masukan kepada Anda. Tanpa instal aplikasi atau daftar akun.
+        Pelanggan cukup scan QR atau tempel HP, lalu pilih menulis ulasan di Google Maps atau mengirim masukan
+        kepada Anda. Tanpa instal aplikasi atau daftar akun.
       </p>
       <p class="audience">
         Cocok untuk semua usaha yang punya meja, kasir, atau ruang tunggu, mulai dari kafe, coffee shop, resto,
@@ -30,9 +34,8 @@ import { LINK_LYNK_KARTU, waTanya } from "../config";
           Checkout aman via Lynk <span aria-hidden="true">·</span> Ada pertanyaan?{" "}
           <a href={waTanya} rel="noopener">Tanya lewat WhatsApp</a>
         </p>
-        <p>
-          Isi ulasan dan bintang sepenuhnya pilihan pelanggan. ripiw.id tidak dapat menghapus ulasan atau
-          menjamin bintang. <a href="#batas">Lihat batasan produk</a>.
+        <p class="warranty">
+          <Icon n="check" size={16} /> Garansi Ganti Baru bila NFC atau QR cacat.
         </p>
       </div>
     </div>
@@ -244,8 +247,8 @@ import { LINK_LYNK_KARTU, waTanya } from "../config";
   }
 
   h1 {
-    font-size: clamp(2.25rem, 1.3rem + 4.4vw, 4rem);
-    line-height: 1.04;
+    font-size: clamp(2rem, 1.2rem + 2.8vw, 3.25rem);
+    line-height: 1.08;
     font-weight: 800;
     letter-spacing: -0.04em;
     max-width: 20ch;
@@ -297,6 +300,37 @@ import { LINK_LYNK_KARTU, waTanya } from "../config";
     flex-wrap: wrap;
     gap: 12px;
     margin-top: 4px;
+  }
+
+  .policy-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: var(--t-xs);
+    font-weight: 700;
+    line-height: 1.35;
+    color: #d1fae5;
+    background: rgb(16 185 129 / 0.14);
+    box-shadow: inset 0 0 0 1px rgb(110 231 183 / 0.4);
+    text-decoration: none;
+  }
+
+  .policy-badge:hover {
+    background: rgb(16 185 129 / 0.24);
+  }
+
+  .policy-badge :global(svg) {
+    flex: none;
+  }
+
+  .fine p.warranty {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #a7f3d0;
+    font-weight: 600;
   }
 
   .sub {
