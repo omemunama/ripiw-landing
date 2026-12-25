@@ -3,7 +3,8 @@ import { Image } from "astro:assets";
 import Icon from "./Icon.astro";
 import kartu from "../assets/ripiw-design-release.png";
 import foto from "../assets/akrilik_stand.jpeg";
-import { LINK_LYNK_KARTU, waTanya } from "../config";
+import desain from "../assets/desain_qr.png";
+import { LINK_LYNK_DESAIN, LINK_LYNK_KARTU, waTanya } from "../config";
 ---
 <section class="hero">
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -16,9 +17,9 @@ import { LINK_LYNK_KARTU, waTanya } from "../config";
         <span>Pelanggan mudah beri ulasan,</span>
         <span class="grad">Anda dapat masukan langsung.</span>
       </h1>
-      <p class="sub">Stand QR + NFC untuk usaha Anda, siap dipajang di kasir atau meja.</p>
+      <p class="sub">Desain QR siap cetak untuk kasir atau meja Anda.</p>
       <p class="lead">
-        Pelanggan cukup scan QR atau tempel HP, lalu pilih menulis ulasan di Google Maps atau mengirim masukan
+        Pelanggan cukup scan QR, lalu pilih menulis ulasan di Google Maps atau mengirim masukan
         kepada Anda. Tanpa instal aplikasi atau daftar akun.
       </p>
       <p class="audience">
@@ -26,7 +27,8 @@ import { LINK_LYNK_KARTU, waTanya } from "../config";
         toko, klinik, barbershop, spa, hotel, bengkel, hingga layanan jasa.
       </p>
       <div class="cta">
-        <a class="btn btn-primary" href={LINK_LYNK_KARTU} rel="noopener">Beli Stand</a>
+        <a class="btn btn-primary buy-desain" href={LINK_LYNK_DESAIN} rel="noopener">Beli Desain QR</a>
+        <a class="btn btn-primary buy-stand" href={LINK_LYNK_KARTU} rel="noopener">Beli Stand</a>
         <a class="btn btn-quiet" href="#cara-kerja">Lihat Cara Kerja</a>
       </div>
       <div class="fine">
@@ -35,18 +37,34 @@ import { LINK_LYNK_KARTU, waTanya } from "../config";
           <a href={waTanya} rel="noopener">Tanya lewat WhatsApp</a>
         </p>
         <p class="warranty">
-          <Icon n="check" size={16} /> Garansi Ganti Baru bila NFC atau QR cacat.
+          <Icon n="check" size={16} />
+          <span>Tersedia juga <a href="#stand">stand akrilik QR + NFC</a>, bergaransi ganti baru.</span>
         </p>
       </div>
     </div>
 
-    <div class="showcase" role="group" aria-roledescription="carousel" aria-label="Tampilan ripiw.id: foto stand, video singkat, dan contoh scan">
-      <input class="rd" type="radio" name="hero-slide" id="hs-0" aria-label="Tampilkan foto stand" checked />
-      <input class="rd" type="radio" name="hero-slide" id="hs-1" aria-label="Tampilkan video 15 detik" />
-      <input class="rd" type="radio" name="hero-slide" id="hs-2" aria-label="Tampilkan contoh scan pada stand dan ponsel" />
+    <div class="showcase" role="group" aria-roledescription="carousel" aria-label="Tampilan ripiw.id: desain QR, foto stand, video singkat, dan contoh scan">
+      <input class="rd" type="radio" name="hero-slide" id="hs-0" aria-label="Tampilkan desain QR" checked />
+      <input class="rd" type="radio" name="hero-slide" id="hs-1" aria-label="Tampilkan foto stand" />
+      <input class="rd" type="radio" name="hero-slide" id="hs-2" aria-label="Tampilkan video 15 detik" />
+      <input class="rd" type="radio" name="hero-slide" id="hs-3" aria-label="Tampilkan contoh scan pada stand dan ponsel" />
 
       <div class="viewport">
-        <figure class="slide s0" aria-roledescription="slide" aria-label="1 dari 3: foto stand">
+        <figure class="slide s0" aria-roledescription="slide" aria-label="1 dari 4: desain QR">
+          <Image
+            class="design-art"
+            src={desain}
+            alt="Desain QR ripiw.id siap cetak berjudul Ceritakan pengalamanmu, dengan kode QR dan dua pilihan: ulasan di Google Maps dan masukan langsung"
+            widths={[480, 720, 960]}
+            sizes="(min-width: 960px) 440px, 80vw"
+            quality={86}
+            format="webp"
+            loading="eager"
+          />
+          <figcaption class="sample-note">Desain QR siap cetak. Kode QR di gambar ini hanya contoh.</figcaption>
+        </figure>
+
+        <figure class="slide s1" aria-roledescription="slide" aria-label="2 dari 4: foto stand">
           <Image
             class="stand-photo"
             src={foto}
@@ -60,7 +78,7 @@ import { LINK_LYNK_KARTU, waTanya } from "../config";
           <figcaption class="sample-note">Stand akrilik A6 dengan QR dan NFC.</figcaption>
         </figure>
 
-        <figure class="slide s1" aria-roledescription="slide" aria-label="2 dari 3: video 15 detik">
+        <figure class="slide s2" aria-roledescription="slide" aria-label="3 dari 4: video 15 detik">
           <div class="reel">
             <video
               playsinline
@@ -78,7 +96,7 @@ import { LINK_LYNK_KARTU, waTanya } from "../config";
           <figcaption class="sample-note">Video singkat 15 detik tentang stand ripiw.id. Tekan putar untuk menonton dengan suara.</figcaption>
         </figure>
 
-        <figure class="slide s2 scene-wrap" aria-roledescription="slide" aria-label="3 dari 3: tampilan scan">
+        <figure class="slide s3 scene-wrap" aria-roledescription="slide" aria-label="4 dari 4: tampilan scan">
           <div
             class="scene"
             role="img"
@@ -131,9 +149,10 @@ import { LINK_LYNK_KARTU, waTanya } from "../config";
 
       <div class="ctrl" aria-hidden="true">
         <div class="tabs">
-          <label class="tab t0" for="hs-0">Stand</label>
-          <label class="tab t1" for="hs-1">Video 15 detik</label>
-          <label class="tab t2" for="hs-2">Tampilan scan</label>
+          <label class="tab t0" for="hs-0">Desain QR</label>
+          <label class="tab t1" for="hs-1">Stand</label>
+          <label class="tab t2" for="hs-2">Video</label>
+          <label class="tab t3" for="hs-3">Scan</label>
         </div>
       </div>
     </div>
@@ -141,26 +160,52 @@ import { LINK_LYNK_KARTU, waTanya } from "../config";
 </section>
 
 <script>
-  // Pindah slide: video dijeda supaya suaranya tidak terus berjalan di belakang. Saat kembali ke slide
-  // video, lanjutkan hanya kalau video memang sedang diputar sebelum pindah.
+  // Carousel hero: berpindah sendiri, dan video dijeda saat slide-nya ditinggalkan.
   const video = document.querySelector<HTMLVideoElement>(".reel video");
-  const slides = document.querySelectorAll<HTMLInputElement>('input[name="hero-slide"]');
+  const showcase = document.querySelector<HTMLElement>(".showcase");
+  const cta = document.querySelector<HTMLElement>(".hero .cta");
+  const slides = [...document.querySelectorAll<HTMLInputElement>('input[name="hero-slide"]')];
   let sedangDiputar = false;
 
   slides.forEach((radio) => {
     radio.addEventListener("change", () => {
+      // Kalau kembali ke slide video, lanjutkan hanya bila tadi memang sedang diputar.
       if (!video || !radio.checked) return;
-      if (radio.id === "hs-1") {
+      if (radio.id === "hs-2") {
         if (sedangDiputar) video.play().catch(() => {});
         sedangDiputar = false;
       } else if (!video.paused && !video.ended) {
         sedangDiputar = true;
         video.pause();
-      } else {
-        sedangDiputar = false;
       }
     });
   });
+
+  const JEDA = 5000;
+  const kurangiGerak = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let dipilihSendiri = false;
+  let terlihat = true;
+
+  // Begitu pengunjung memilih tab atau menyentuh galeri, putar otomatis berhenti.
+  const berhenti = () => (dipilihSendiri = true);
+  showcase?.addEventListener("click", berhenti);
+  showcase?.addEventListener("keydown", berhenti);
+
+  // Galeri yang sudah tergulir keluar layar tidak diputar, supaya tombol beli tidak berubah diam-diam.
+  if (showcase) {
+    new IntersectionObserver(([e]) => (terlihat = e.intersectionRatio >= 0.5), { threshold: 0.5 }).observe(showcase);
+  }
+
+  // Ditahan selama kursor atau fokus ada di galeri atau tombol, agar tombol tidak berganti saat mau diklik.
+  const ditahan = () => [showcase, cta].some((el) => el?.matches(":hover, :focus-within"));
+
+  setInterval(() => {
+    if (dipilihSendiri || kurangiGerak.matches || document.hidden || !terlihat || ditahan()) return;
+    const berikut = slides[(slides.findIndex((r) => r.checked) + 1) % slides.length];
+    if (!berikut) return;
+    berikut.checked = true;
+    berikut.dispatchEvent(new Event("change"));
+  }, JEDA);
 </script>
 
 <style>
@@ -302,6 +347,22 @@ import { LINK_LYNK_KARTU, waTanya } from "../config";
     margin-top: 4px;
   }
 
+  /* Tombol beli mengikuti slide: di tab Stand menjadi "Beli Stand". Lebar disamakan agar tidak bergeser. */
+  .cta .buy-desain,
+  .cta .buy-stand {
+    min-width: 11.5rem;
+    justify-content: center;
+  }
+
+  .cta .buy-stand,
+  .hero-grid:has(#hs-1:checked) .buy-desain {
+    display: none;
+  }
+
+  .hero-grid:has(#hs-1:checked) .buy-stand {
+    display: inline-flex;
+  }
+
   .policy-badge {
     display: inline-flex;
     align-items: center;
@@ -383,6 +444,17 @@ import { LINK_LYNK_KARTU, waTanya } from "../config";
       0 28px 60px -24px rgb(5 10 40 / 0.8);
   }
 
+  .design-art {
+    display: block;
+    width: min(88%, 440px);
+    height: auto;
+    justify-self: center;
+    border-radius: 14px;
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.18),
+      0 28px 60px -24px rgb(5 10 40 / 0.8);
+  }
+
   .hero .sample-note {
     color: #8c9bd0;
   }
@@ -424,22 +496,24 @@ import { LINK_LYNK_KARTU, waTanya } from "../config";
       visibility 0s linear 0.55s;
   }
 
-  .s0 {
-    transform: translateX(-32px);
-  }
-
+  .s0,
   .s1 {
-    container-type: inline-size;
     transform: translateX(-32px);
   }
 
   .s2 {
+    container-type: inline-size;
+    transform: translateX(-32px);
+  }
+
+  .s3 {
     transform: translateX(32px);
   }
 
   #hs-0:checked ~ .viewport .s0,
   #hs-1:checked ~ .viewport .s1,
-  #hs-2:checked ~ .viewport .s2 {
+  #hs-2:checked ~ .viewport .s2,
+  #hs-3:checked ~ .viewport .s3 {
     opacity: 1;
     visibility: visible;
     transform: none;
@@ -514,7 +588,8 @@ import { LINK_LYNK_KARTU, waTanya } from "../config";
 
   #hs-0:checked ~ .ctrl .t0,
   #hs-1:checked ~ .ctrl .t1,
-  #hs-2:checked ~ .ctrl .t2 {
+  #hs-2:checked ~ .ctrl .t2,
+  #hs-3:checked ~ .ctrl .t3 {
     background: #fff;
     color: var(--navy);
     cursor: default;
@@ -761,24 +836,24 @@ import { LINK_LYNK_KARTU, waTanya } from "../config";
 
   /* Satu momen gerak: ponsel mendekat, kartu mengirim sinyal, layar menyala. */
   @media (prefers-reduced-motion: no-preference) {
-    #hs-2:checked ~ .viewport .phone {
+    #hs-3:checked ~ .viewport .phone {
       animation: approach 0.95s cubic-bezier(0.2, 0.75, 0.25, 1) 0.35s both;
     }
 
     /* Sinyal NFC berulang tiap beberapa detik */
-    #hs-2:checked ~ .viewport .rings i {
+    #hs-3:checked ~ .viewport .rings i {
       animation: ping 4.2s ease-out infinite;
     }
 
-    #hs-2:checked ~ .viewport .rings i:nth-child(1) {
+    #hs-3:checked ~ .viewport .rings i:nth-child(1) {
       animation-delay: 1.2s;
     }
 
-    #hs-2:checked ~ .viewport .rings i:nth-child(2) {
+    #hs-3:checked ~ .viewport .rings i:nth-child(2) {
       animation-delay: 1.45s;
     }
 
-    #hs-2:checked ~ .viewport .rings i:nth-child(3) {
+    #hs-3:checked ~ .viewport .rings i:nth-child(3) {
       animation-delay: 1.7s;
     }
 
@@ -798,7 +873,7 @@ import { LINK_LYNK_KARTU, waTanya } from "../config";
       animation: drift-c 22s ease-in-out infinite alternate;
     }
 
-    #hs-2:checked ~ .viewport .scene::before {
+    #hs-3:checked ~ .viewport .scene::before {
       animation: breathe 5s ease-in-out infinite;
     }
 
@@ -836,7 +911,7 @@ import { LINK_LYNK_KARTU, waTanya } from "../config";
       animation-delay: 0.15s;
     }
 
-    #hs-2:checked ~ .viewport .page {
+    #hs-3:checked ~ .viewport .page {
       animation: light 0.5s ease-out 1.4s both;
     }
   }
@@ -998,6 +1073,11 @@ import { LINK_LYNK_KARTU, waTanya } from "../config";
 
     .stand-photo {
       width: min(100%, 500px, max(280px, calc((100vh - 408px) * 0.8)));
+    }
+
+    /* Desain lebih ramping dari foto stand, jadi lebarnya dibuat agar tingginya setara */
+    .design-art {
+      width: min(88%, 440px, max(250px, calc((100vh - 408px) * 0.71)));
     }
   }
 

@@ -8,12 +8,14 @@ import Highlights from "../components/Highlights.astro";
 import Demo from "../components/Demo.astro";
 import PanduanAktivasi from "../components/PanduanAktivasi.astro";
 import Produk from "../components/Produk.astro";
-import { HARGA_KARTU, HARGA_PLUS, LINK_LYNK_KARTU, LINK_LYNK_PLUS, waTanya } from "../config";
+import {
+  HARGA_DESAIN, HARGA_KARTU, HARGA_PLUS, LINK_LYNK_DESAIN, LINK_LYNK_KARTU, LINK_LYNK_PLUS, waTanya,
+} from "../config";
 
 const steps = [
   {
-    t: "Scan atau tempel",
-    d: "Arahkan kamera HP ke kode QR di stand, atau tempel HP ke stand kalau HP-nya punya NFC. Tidak perlu aplikasi.",
+    t: "Scan",
+    d: "Arahkan kamera HP ke kode QR. Di stand akrilik, HP yang punya NFC juga bisa ditempelkan. Tidak perlu aplikasi.",
   },
   {
     t: "Pilih",
@@ -26,7 +28,7 @@ const steps = [
 ];
 
 const bisa = [
-  "Memudahkan pelanggan membuka halaman ulasan Google Maps usaha Anda, cukup scan atau tempel HP.",
+  "Memudahkan pelanggan membuka halaman ulasan Google Maps usaha Anda, cukup scan QR.",
   "Memberi pelanggan jalur masukan pribadi. Pesannya sampai ke Telegram dan dasbor Anda.",
   "Menampilkan dua pilihan yang sama untuk semua pelanggan, tanpa memilah siapa yang puas.",
   "Bekerja tanpa aplikasi dan tanpa akun untuk pelanggan.",
@@ -39,29 +41,41 @@ const tidakBisa = [
   "Memilah pelanggan atau hanya mengarahkan yang puas ke Google.",
   "Memberi imbalan, diskon, atau hadiah untuk ulasan.",
   "Membuatkan profil Google Maps. Usaha Anda harus sudah punya profil.",
-  "Membuat pelanggan mau memindai. Stand hanya membuat langkahnya lebih singkat.",
+  "Membuat pelanggan mau memindai. ripiw.id hanya membuat langkahnya lebih singkat.",
 ];
 
 const faq = [
+  {
+    q: "Apa bedanya Desain QR dan stand akrilik?",
+    a: "<p>Desain QR adalah file siap cetak: Anda mencetak sendiri, tanpa chip NFC. Stand akrilik adalah barang jadi ukuran A6 dengan QR dan NFC, dikirim ke alamat Anda. Halaman pelanggan dan dasbornya sama.</p>",
+  },
+  {
+    q: "Bagaimana cara menerima file Desain QR?",
+    a: "<p>Setelah membayar di Lynk.id, hubungi admin lewat WhatsApp dan sebutkan email yang dipakai saat bayar. Setelah pembayaran dicek, file desain dan PIN dikirim lewat chat itu.</p>",
+  },
+  {
+    q: "Desain QR bisa dicetak di mana dan seukuran apa?",
+    a: "<p>Di kertas, art carton, stiker vinyl, tent card, bingkai, atau akrilik di percetakan terdekat. Perbandingan sisinya sama dengan kertas seri A, paling pas seukuran A6 (105 × 148 mm). Sebelum dipajang, coba pindai hasil cetaknya dengan HP Anda.</p>",
+  },
   {
     q: "Apakah ulasan bintang 1 bisa dihapus lewat ripiw.id?",
     a: "<p>Tidak. Ulasan ditulis oleh pelanggan dan dikelola oleh Google, bukan oleh ripiw.id. Kami tidak bisa menghapus, menyembunyikan, atau mengubah ulasan, termasuk yang bintangnya rendah. Jika ada ulasan yang menurut Anda melanggar aturan Google, pemilik usaha dapat melaporkannya lewat Google Business Profile, dan Google yang memutuskan.</p><p>ripiw.id menyediakan jalur masukan pribadi bagi pelanggan yang ingin bicara langsung kepada Anda. Itu pilihan tambahan, bukan pengganti ulasan. Pelanggan tetap bebas menulis ulasan di Google.</p>",
   },
   {
     q: "Apakah ripiw.id menjamin bintang atau jumlah ulasan?",
-    a: "<p>Tidak. Stand hanya memudahkan pelanggan membuka halaman ulasan. Mau menulis atau tidak, dan berapa bintangnya, sepenuhnya keputusan pelanggan. Jumlah ulasan juga bergantung pada seberapa banyak pelanggan yang memindai stand.</p>",
+    a: "<p>Tidak. ripiw.id hanya memudahkan pelanggan membuka halaman ulasan. Mau menulis atau tidak, dan berapa bintangnya, sepenuhnya keputusan pelanggan. Jumlah ulasan juga bergantung pada seberapa banyak pelanggan yang memindai QR.</p>",
   },
   {
     q: "Apakah ini melanggar aturan Google?",
-    a: "<p>ripiw.id dirancang agar tidak memilah pelanggan. Semua orang yang memindai stand melihat dua pilihan yang sama, dengan ukuran dan letak yang sama. Tidak ada pertanyaan \"puas atau tidak\" sebelum pilihan muncul, dan tidak ada imbalan, diskon, atau hadiah untuk ulasan. Masukan pribadi adalah jalur tambahan, bukan pengganti ulasan Google. Ulasan sepenuhnya tunduk pada kebijakan Google, jadi pastikan Anda juga tidak menjanjikan imbalan atau meminta bintang tertentu saat mengajak pelanggan memindai stand.</p>",
+    a: "<p>ripiw.id dirancang agar tidak memilah pelanggan. Semua orang yang memindai melihat dua pilihan yang sama, dengan ukuran dan letak yang sama. Tidak ada pertanyaan \"puas atau tidak\" sebelum pilihan muncul, dan tidak ada imbalan, diskon, atau hadiah untuk ulasan. Masukan pribadi adalah jalur tambahan, bukan pengganti ulasan Google. Ulasan sepenuhnya tunduk pada kebijakan Google, jadi pastikan Anda juga tidak menjanjikan imbalan atau meminta bintang tertentu saat mengajak pelanggan memindai.</p>",
   },
   {
     q: "Apakah pelanggan perlu mengunduh aplikasi atau membuat akun?",
-    a: "<p>Tidak. Halaman ulasan terbuka langsung di peramban ponsel saat pelanggan memindai QR atau menempelkan ponsel ke stand.</p>",
+    a: "<p>Tidak. Halaman ulasan terbuka langsung di peramban ponsel saat pelanggan memindai QR, atau menempelkan ponsel ke stand akrilik yang ber-NFC.</p>",
   },
   {
     q: "Bagaimana dengan HP tanpa NFC?",
-    a: "<p>Tetap bisa. Pelanggan cukup memindai QR dengan kamera HP. NFC hanya jalan pintas tambahan untuk HP yang mendukungnya.</p>",
+    a: "<p>Tetap bisa. Pelanggan cukup memindai QR dengan kamera HP. NFC hanya ada di stand akrilik, sebagai jalan pintas tambahan untuk HP yang mendukungnya.</p>",
   },
   {
     q: "Bagaimana kalau NFC atau QR di stand cacat?",
@@ -69,33 +83,33 @@ const faq = [
   },
   {
     q: "Apa yang perlu saya siapkan untuk memakainya?",
-    a: "<p>Usaha Anda harus sudah punya profil di Google Maps, karena stand mengarahkan pelanggan ke halaman ulasan profil itu. ripiw.id tidak membuatkan profilnya. Disarankan juga memasang Telegram untuk menerima kabar setiap ada masukan baru. Tanpa Telegram, masukan tetap bisa dibaca di dasbor.</p>",
+    a: "<p>Usaha Anda harus sudah punya profil di Google Maps, karena pelanggan diarahkan ke halaman ulasan profil itu. ripiw.id tidak membuatkan profilnya. Disarankan juga memasang Telegram untuk menerima kabar setiap ada masukan baru. Tanpa Telegram, masukan tetap bisa dibaca di dasbor.</p>",
   },
   {
     q: "Bagaimana cara masuk ke dasbor? Bagaimana jika lupa PIN?",
-    a: "<p>Anda masuk dengan kode kartu dan PIN, tanpa email atau kata sandi. Jika lupa PIN, hubungi admin. Admin akan membuatkan PIN baru untuk stand Anda.</p>",
+    a: "<p>Anda masuk dengan kode kartu dan PIN, tanpa email atau kata sandi. Jika lupa PIN, hubungi admin. Admin akan membuatkan PIN baru untuk Anda.</p>",
   },
   {
-    q: "Apakah stand bisa dipindah ke usaha lain?",
-    a: "<p>Bisa. Ganti tautan Google Maps-nya dengan PIN, lalu stand yang sama menjadi halaman ulasan untuk tempat yang baru.</p>",
+    q: "Apakah QR atau stand bisa dipindah ke usaha lain?",
+    a: "<p>Bisa. Ganti tautan Google Maps-nya dengan PIN, lalu QR yang sama menjadi halaman ulasan untuk tempat yang baru, tanpa cetak ulang.</p>",
   },
   {
     q: "Apa yang terjadi jika masa Plus habis?",
-    a: "<p>Stand turun ke paket Basic dan tetap berfungsi. Halaman pelanggan tidak pernah dibatasi dan notifikasi Telegram tetap dikirim. Dasbor menampilkan masukan 7 hari terakhir. Masukan yang lebih lama tidak ditampilkan, tetapi tetap tersimpan dan terlihat lagi saat Plus aktif.</p>",
+    a: "<p>Anda turun ke paket Basic, dan QR tetap berfungsi. Halaman pelanggan tidak pernah dibatasi dan notifikasi Telegram tetap dikirim. Dasbor menampilkan masukan 7 hari terakhir. Masukan yang lebih lama tidak ditampilkan, tetapi tetap tersimpan dan terlihat lagi saat Plus aktif.</p>",
   },
   {
     q: "Apakah data pelanggan aman?",
-    a: '<p>Masukan hanya dikirim ke pengelola usaha yang standnya dipindai. ripiw.id tidak menjual data dan tidak memakainya untuk iklan, dan alamat IP tidak disimpan dalam bentuk asli. Rinciannya ada di <a href="/privasi">kebijakan privasi</a>.</p>',
+    a: '<p>Masukan hanya dikirim ke pengelola usaha yang QR-nya dipindai. ripiw.id tidak menjual data dan tidak memakainya untuk iklan, dan alamat IP tidak disimpan dalam bentuk asli. Rinciannya ada di <a href="/privasi">kebijakan privasi</a>.</p>',
   },
   {
     q: "Bagaimana cara membeli?",
-    a: "<p>Beli stand lewat Lynk.id; pembayaran dan pengiriman diproses di sana. Perpanjangan Plus juga lewat Lynk: tulis kode kartu Anda di catatan pesanan, lalu admin mengaktifkan paketnya secara manual. Ada pertanyaan sebelum membeli? Hubungi admin lewat WhatsApp.</p>",
+    a: "<p>Desain QR dan stand akrilik dibeli lewat Lynk.id. Untuk Desain QR, file dan PIN dikirim lewat WhatsApp admin setelah pembayaran. Stand dikirim lewat kurir. Perpanjangan Plus juga lewat Lynk: tulis kode kartu Anda di catatan pesanan, lalu admin mengaktifkan paketnya secara manual. Ada pertanyaan sebelum membeli? Hubungi admin lewat WhatsApp.</p>",
   },
 ];
 ---
 <Base
-  title="ripiw.id — Stand QR & NFC untuk ulasan Google Maps dan masukan pelanggan"
-  description="Stand akrilik QR dan NFC untuk kasir. Pelanggan scan atau tempel HP untuk menulis ulasan di Google Maps atau mengirim masukan ke pemilik. Tanpa aplikasi. Rp50.000 sekali bayar."
+  title="ripiw.id — Desain QR untuk ulasan Google Maps dan masukan pelanggan"
+  description="Desain QR siap cetak untuk kasir. Pelanggan scan untuk menulis ulasan di Google Maps atau mengirim masukan ke pemilik. Tanpa aplikasi. Rp10.000 sekali bayar. Tersedia juga stand akrilik dengan NFC."
 >
   <Hero />
   <Highlights />
@@ -109,7 +123,7 @@ const faq = [
       <p class="lead problem-lead reveal">
         Setelah membayar, orang ingin segera pulang. Membuka Maps, mencari nama usaha Anda, lalu menulis terasa
         repot, jadi banyak pelanggan yang puas tidak menulis apa-apa. Yang kecewa pun sering diam di kasir.
-        Stand ini memendekkan jalurnya: satu tempelan, lalu pilih.
+        ripiw.id memendekkan jalurnya: satu pindaian, lalu pilih.
       </p>
 
       <div class="path reveal" role="group" aria-labelledby="path-judul">
@@ -122,13 +136,13 @@ const faq = [
           </ol>
           <span class="path-gap" aria-hidden="true"></span>
           <div class="path-new">
-            <span class="chip-new"><Icon n="check" size={18} /> Tempel ponsel atau pindai QR</span>
+            <span class="chip-new"><Icon n="check" size={18} /> Pindai kode QR</span>
             <span class="path-gap" aria-hidden="true"></span>
             <span class="chip-end">Pilih, lalu tulis</span>
           </div>
         </div>
         <p class="path-note">
-          Tiga langkah yang membuat orang menyerah diganti satu tempelan. Isi ulasan tetap ditulis sendiri oleh pelanggan.
+          Tiga langkah yang membuat orang menyerah diganti satu pindaian. Isi ulasan tetap ditulis sendiri oleh pelanggan.
         </p>
       </div>
     </div>
@@ -163,10 +177,10 @@ const faq = [
       <div class="owner-grid">
         <div>
           <div class="section-head reveal">
-            <h2 id="pemilik-judul">Dari stand ke ponsel Anda.</h2>
+            <h2 id="pemilik-judul">Dari meja kasir ke ponsel Anda.</h2>
             <p class="lead">
-              Aktifkan stand sekali: pindai, tempel tautan Google Maps usaha Anda, lalu buat PIN. Setelah itu
-              masukan pelanggan sampai ke Telegram dan dasbor.
+              Aktifkan sekali: pindai QR, tempel tautan Google Maps usaha Anda, lalu masukkan PIN dari ripiw.id.
+              Setelah itu masukan pelanggan sampai ke Telegram dan dasbor.
             </p>
           </div>
         <dl class="features reveal">
@@ -239,7 +253,7 @@ const faq = [
   </section>
 
   <!-- Panduan video aktivasi -->
-  <section class="section guide-sec" aria-label="Panduan video mengaktifkan stand">
+  <section class="section guide-sec" aria-label="Panduan video aktivasi">
     <div class="wrap">
       <PanduanAktivasi />
     </div>
@@ -250,29 +264,40 @@ const faq = [
     <div class="wrap">
       <div class="section-head reveal">
         <h2 id="harga-judul">Harga</h2>
-        <p class="lead">Bayar stand sekali. Plus opsional, dan stand tetap berfungsi tanpa Plus.</p>
+        <p class="lead">Bayar sekali. Plus opsional, dan QR tetap berfungsi tanpa Plus.</p>
       </div>
 
       <div class="plans">
-        <article class="plan plan-card reveal" aria-labelledby="p-kartu">
-          <h3 id="p-kartu">Stand ripiw.id (paket Basic)</h3>
+        <article class="plan plan-card reveal" aria-labelledby="p-desain">
+          <h3 id="p-desain">Desain QR siap cetak</h3>
+          <p class="amount tnum">{HARGA_DESAIN}</p>
+          <p class="per">sekali bayar</p>
+          <ul>
+            <li>File desain berisi QR unik, cetak sendiri</li>
+            <li>Akses dasbor dengan kode kartu dan PIN</li>
+            <li>Bonus Plus 1 bulan saat aktivasi pertama</li>
+            <li>Tanpa chip NFC, tanpa ongkir</li>
+          </ul>
+        </article>
+        <article class="plan plan-alt reveal r2" aria-labelledby="p-kartu">
+          <h3 id="p-kartu">Stand akrilik QR + NFC</h3>
           <p class="amount tnum">{HARGA_KARTU}</p>
           <p class="per">sekali bayar</p>
           <ul>
-            <li>QR dan chip NFC sudah tercetak</li>
+            <li>Stand A6 jadi, QR tercetak dan NFC aktif</li>
             <li>Bonus Plus 1 bulan saat aktivasi pertama</li>
-            <li>Riwayat masukan 7 hari terakhir di dasbor</li>
-            <li>Bisa dipindah ke tempat lain dengan PIN</li>
+            <li>Garansi Ganti Baru bila NFC atau QR cacat</li>
+            <li>Dikirim kurir, ongkir dihitung di Lynk</li>
           </ul>
         </article>
-        <article class="plan plan-plus reveal r2" aria-labelledby="p-plus">
+        <article class="plan plan-alt reveal r2" aria-labelledby="p-plus">
           <h3 id="p-plus">Paket Plus</h3>
           <p class="amount tnum">{HARGA_PLUS}</p>
           <p class="per">per bulan</p>
           <ul>
             <li>Perpanjang lewat Lynk, tulis kode kartu di catatan pesanan, lalu admin mengaktifkannya</li>
             <li>Analisis AI, laporan harian, dan riwayat tanpa batas</li>
-            <li>Setelah masa Plus habis, stand turun ke Basic, tidak mati</li>
+            <li>Setelah masa Plus habis, turun ke Basic, QR tidak mati</li>
           </ul>
         </article>
       </div>
@@ -282,11 +307,12 @@ const faq = [
 
       <div class="pricing-cta reveal">
         <div class="cta-row">
-          <a class="btn btn-primary" href={LINK_LYNK_KARTU} rel="noopener">Beli di Lynk</a>
+          <a class="btn btn-primary" href={LINK_LYNK_DESAIN} rel="noopener">Beli Desain QR</a>
+          <a class="btn btn-quiet" href={LINK_LYNK_KARTU} rel="noopener">Beli Stand</a>
           <a class="btn btn-quiet" href={LINK_LYNK_PLUS} rel="noopener">Perpanjang Plus</a>
           <a class="btn btn-quiet" href={waTanya} rel="noopener">Tanya lewat WhatsApp</a>
         </div>
-        <p class="mut">Pembayaran dan pengiriman lewat Lynk.id. Paket Plus diaktifkan admin setelah pembayaran diterima.</p>
+        <p class="mut">Pembayaran lewat Lynk.id. File Desain QR dikirim lewat WhatsApp, stand lewat kurir. Paket Plus diaktifkan admin setelah pembayaran diterima.</p>
       </div>
     </div>
   </section>
@@ -295,7 +321,7 @@ const faq = [
   <section class="section limits" id="batas" aria-labelledby="batas-judul">
     <div class="wrap">
       <div class="section-head reveal">
-        <h2 id="batas-judul">Apa yang bisa dan tidak bisa dilakukan stand ini</h2>
+        <h2 id="batas-judul">Apa yang bisa dan tidak bisa dilakukan ripiw.id</h2>
         <p class="lead">Supaya tidak ada salah paham sebelum Anda membeli.</p>
       </div>
 
@@ -334,11 +360,11 @@ const faq = [
   <section class="final" aria-labelledby="akhir-judul">
     <div class="wrap final-in">
       <div>
-        <h2 id="akhir-judul">Pasang stand di kasir Anda.</h2>
-        <p>Pesan lewat Lynk.id, atau tanya dulu lewat WhatsApp. {HARGA_KARTU} sekali bayar, sudah termasuk bonus Plus 1 bulan.</p>
+        <h2 id="akhir-judul">Pasang QR di kasir Anda.</h2>
+        <p>Desain QR {HARGA_DESAIN} sekali bayar, sudah termasuk bonus Plus 1 bulan. Mau yang sudah jadi? Ada stand akrilik {HARGA_KARTU}.</p>
       </div>
       <div class="final-cta">
-        <a class="btn btn-light" href={LINK_LYNK_KARTU} rel="noopener">Beli di Lynk</a>
+        <a class="btn btn-light" href={LINK_LYNK_DESAIN} rel="noopener">Beli Desain QR</a>
         <a class="btn btn-ghost" href={waTanya} rel="noopener">Tanya lewat WhatsApp</a>
       </div>
     </div>
@@ -1050,7 +1076,7 @@ const faq = [
     transform: translateY(-6px);
   }
 
-  .plan-plus:hover {
+  .plan-alt:hover {
     box-shadow: 0 24px 48px -24px rgb(20 34 75 / 0.35);
   }
 
@@ -1153,20 +1179,20 @@ const faq = [
     background: #fff;
   }
 
-  .plan-plus {
+  .plan-alt {
     background: var(--paper);
     border: 1.5px solid var(--line);
   }
 
-  .plan-plus .per {
+  .plan-alt .per {
     color: var(--mut);
   }
 
-  .plan-plus ul {
+  .plan-alt ul {
     border-top: 1px solid var(--line);
   }
 
-  .plan-plus li::before {
+  .plan-alt li::before {
     background: var(--blue);
   }
 
@@ -1174,6 +1200,21 @@ const faq = [
     .plans {
       grid-template-columns: 1fr 1fr;
       gap: 28px;
+    }
+
+    /* Produk utama selebar baris sampai layar cukup untuk tiga kolom */
+    .plan-card {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 1040px) {
+    .plans {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .plan-card {
+      grid-column: auto;
     }
   }
 

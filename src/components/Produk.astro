@@ -1,14 +1,23 @@
 ---
 import { Image } from "astro:assets";
 import Icon from "./Icon.astro";
+import desain from "../assets/desain_qr.png";
 import foto from "../assets/akrilik_stand.jpeg";
-import { LINK_LYNK_KARTU, waTanya } from "../config";
+import {
+  HARGA_DESAIN, HARGA_KARTU, HARGA_PLUS, LINK_LYNK_DESAIN, LINK_LYNK_KARTU, LINK_LYNK_PLUS, waTanya,
+} from "../config";
+
+const desainDapat = [
+  "1 file desain QR siap cetak, dengan QR unik untuk usaha Anda",
+  "Kode kartu dan PIN untuk masuk dasbor",
+  "Bonus Plus 1 bulan saat aktivasi pertama",
+  "Panduan aktivasi singkat, termasuk video",
+];
 
 const keunggulan = [
-  "Bayar sekali, tanpa langganan wajib",
-  "Pelanggan tidak perlu install aplikasi atau membuat akun",
+  "Tidak perlu mencetak sendiri, bayar sekali",
   "Scan QR, atau tempel HP untuk yang mendukung NFC",
-  "Masukan pelanggan sampai ke Telegram Anda",
+  "Bonus Plus 1 bulan saat aktivasi pertama",
   "Garansi Ganti Baru bila NFC atau QR cacat",
 ];
 
@@ -18,68 +27,102 @@ const diterima = [
   "Akses dasbor (kode + PIN) untuk melihat masukan pelanggan",
   "Panduan aktivasi singkat, termasuk video",
 ];
+
+const plusDapat = [
+  "Riwayat masukan tanpa batas (Basic hanya 7 hari terakhir)",
+  "Analisis dan pengelompokan masukan oleh AI, hingga 300 per bulan",
+  "Laporan harian berisi rangkuman AI",
+  "Bisa memilih hanya dikabari untuk keluhan berat",
+];
 ---
 <section class="section produk" id="produk" aria-labelledby="produk-judul">
   <div class="wrap">
     <div class="section-head reveal">
-      <h2 id="produk-judul">Stand akrilik A6 dengan QR dan NFC, siap dipakai.</h2>
-      <p class="lead">Taruh di kasir atau meja. Pelanggan cukup scan atau tempel HP.</p>
+      <h2 id="produk-judul">Pilih produk Anda.</h2>
+      <p class="lead">
+        Pelanggan scan QR, lalu memilih menulis ulasan di Google Maps atau mengirim masukan kepada Anda. Halaman ini
+        sama untuk Desain QR maupun stand.
+      </p>
     </div>
 
-    <div class="top">
-      <figure class="photo reveal">
-        <Image
-          src={foto}
-          alt="Stand akrilik A6 ripiw.id berdiri di meja kafe, berisi kartu dengan kode QR dan titik NFC"
-          widths={[480, 720, 960]}
-          sizes="(min-width: 960px) 470px, calc(100vw - 40px)"
-          quality={78}
-          format="webp"
-          loading="lazy"
-        />
-      </figure>
+    <article class="item" id="desain" aria-labelledby="desain-judul">
+      <div class="top">
+        <figure class="photo art reveal">
+          <Image
+            src={desain}
+            alt="Desain QR ripiw.id siap cetak dengan kode QR contoh, pilihan ulasan di Google Maps dan masukan langsung"
+            widths={[480, 720, 960]}
+            sizes="(min-width: 960px) 420px, calc(100vw - 40px)"
+            quality={86}
+            format="webp"
+            loading="lazy"
+          />
+        </figure>
 
-      <div class="info reveal r2">
-        <p class="intro">
-          Pelanggan arahkan kamera HP ke QR, atau tempelkan HP ke stand, lalu memilih:
-        </p>
+        <div class="info reveal r2">
+          <h3 id="desain-judul">Desain QR siap cetak</h3>
+          <p class="intro">
+            File desain yang Anda cetak sendiri di kertas, stiker, tent card, bingkai, atau akrilik. Lalu pajang di kasir
+            atau meja.
+          </p>
 
-        <ul class="two">
-          <li>
-            <span class="ico blue"><Icon n="pin" fill size={22} /></span>
-            Menulis ulasan di Google Maps
-          </li>
-          <li>
-            <span class="ico green"><Icon n="headset" size={22} /></span>
-            Mengirim masukan pribadi langsung ke Anda
-          </li>
-        </ul>
-        <p class="mut">Dua pilihan ini setara. Pelanggan bebas memilih mana yang cocok untuknya.</p>
-
-        <ul class="ticks">
-          {keunggulan.map((t) => <li><Icon n="check" size={20} /> {t}</li>)}
-        </ul>
-
-        <div class="buy">
-          <a class="btn btn-primary" href={LINK_LYNK_KARTU} rel="noopener">Beli di Lynk</a>
-          <a class="btn btn-quiet" href={waTanya} rel="noopener">Tanya lewat WhatsApp</a>
-        </div>
-        <p class="sample-note">Harga ada di bagian <a href="#harga">Harga</a>. Pembayaran dan pengiriman diproses di Lynk.id.</p>
-      </div>
-    </div>
-
-    <div class="detail">
-      <div class="cols reveal">
-        <section aria-labelledby="pk-terima">
-          <h3 id="pk-terima">Apa yang Anda terima</h3>
-          <ul class="plain">
-            {diterima.map((t) => <li>{t}</li>)}
+          <ul class="ticks">
+            {desainDapat.map((t) => <li><Icon n="check" size={20} /> {t}</li>)}
           </ul>
-        </section>
 
-        <div class="pair wide">
+          <div class="buy">
+            <p class="price"><span class="amount tnum">{HARGA_DESAIN}</span><span class="per">sekali bayar</span></p>
+            <a class="btn btn-primary" href={LINK_LYNK_DESAIN} rel="noopener">Beli Desain QR</a>
+            <a class="btn btn-quiet" href={waTanya} rel="noopener">Tanya lewat WhatsApp</a>
+          </div>
+          <p class="sample-note">
+            Tanpa chip NFC dan tanpa ongkir. Setelah pembayaran dicek, file dan PIN dikirim lewat WhatsApp.
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <article class="item" id="stand" aria-labelledby="stand-judul">
+      <div class="top">
+        <figure class="photo reveal">
+          <Image
+            src={foto}
+            alt="Stand akrilik A6 ripiw.id berdiri di meja kafe, berisi kartu dengan kode QR dan titik NFC"
+            widths={[480, 720, 960]}
+            sizes="(min-width: 960px) 470px, calc(100vw - 40px)"
+            quality={78}
+            format="webp"
+            loading="lazy"
+          />
+        </figure>
+
+        <div class="info reveal r2">
+          <h3 id="stand-judul">Stand akrilik A6 dengan QR dan NFC</h3>
+          <p class="intro">Sudah jadi dan siap dipajang. Pelanggan cukup scan QR atau tempel HP.</p>
+
+          <ul class="ticks">
+            {keunggulan.map((t) => <li><Icon n="check" size={20} /> {t}</li>)}
+          </ul>
+
+          <div class="buy">
+            <p class="price"><span class="amount tnum">{HARGA_KARTU}</span><span class="per">sekali bayar</span></p>
+            <a class="btn btn-primary" href={LINK_LYNK_KARTU} rel="noopener">Beli Stand</a>
+            <a class="btn btn-quiet" href={waTanya} rel="noopener">Tanya lewat WhatsApp</a>
+          </div>
+          <p class="sample-note">Pembayaran dan pengiriman diproses di Lynk.id.</p>
+        </div>
+      </div>
+
+      <div class="detail">
+        <div class="cols reveal">
+          <section aria-labelledby="pk-terima">
+            <h4 id="pk-terima">Apa yang Anda terima</h4>
+            <ul class="plain">
+              {diterima.map((t) => <li>{t}</li>)}
+            </ul>
+          </section>
           <section aria-labelledby="pk-spek">
-            <h3 id="pk-spek">Spesifikasi</h3>
+            <h4 id="pk-spek">Spesifikasi</h4>
             <ul class="plain">
               <li>Ukuran: A6 (105 × 148 mm), bentuk L miring</li>
               <li>Bahan: akrilik bening</li>
@@ -87,11 +130,11 @@ const diterima = [
             </ul>
           </section>
           <section aria-labelledby="pk-kirim">
-            <h3 id="pk-kirim">Pengiriman</h3>
+            <h4 id="pk-kirim">Pengiriman</h4>
             <p class="mut">Dikirim dari Bandung. Ongkos kirim dihitung di Lynk sesuai kurir yang Anda pilih.</p>
           </section>
           <section aria-labelledby="pk-garansi">
-            <h3 id="pk-garansi">Garansi Ganti Baru</h3>
+            <h4 id="pk-garansi">Garansi Ganti Baru</h4>
             <p class="mut">
               Bila NFC atau QR pada stand cacat, kami ganti dengan yang baru. Ajukan lewat{" "}
               <a href={waTanya} rel="noopener">WhatsApp admin</a>.
@@ -99,13 +142,62 @@ const diterima = [
           </section>
         </div>
       </div>
-    </div>
+    </article>
+
+    <article class="item plus reveal" id="plus" aria-labelledby="plus-judul">
+      <div>
+        <h3 id="plus-judul">Paket Plus</h3>
+        <p class="intro">
+          Tambahan opsional untuk Desain QR maupun stand. Tanpa Plus, QR tetap berfungsi di paket Basic.
+        </p>
+        <div class="buy">
+          <p class="price"><span class="amount tnum">{HARGA_PLUS}</span><span class="per">per bulan</span></p>
+          <a class="btn btn-primary" href={LINK_LYNK_PLUS} rel="noopener">Perpanjang Plus</a>
+        </div>
+      </div>
+      <div>
+        <ul class="ticks">
+          {plusDapat.map((t) => <li><Icon n="check" size={20} /> {t}</li>)}
+        </ul>
+        <p class="sample-note">
+          Tulis kode kartu Anda di catatan pesanan Lynk, lalu admin mengaktifkan paketnya.
+        </p>
+      </div>
+    </article>
   </div>
 </section>
 
 <style>
   .produk {
     background: var(--mid);
+  }
+
+  /* Tiap produk satu blok, dipisah garis */
+  .item {
+    scroll-margin-top: 90px;
+  }
+
+  .item + .item {
+    margin-top: clamp(48px, 7vw, 88px);
+    padding-top: clamp(48px, 7vw, 88px);
+    border-top: 1px solid var(--line);
+  }
+
+  .info h3,
+  .plus h3 {
+    font-size: var(--t-xl);
+    letter-spacing: -0.02em;
+  }
+
+  .plus {
+    display: grid;
+    gap: 28px;
+  }
+
+  .plus > div {
+    display: grid;
+    gap: 18px;
+    align-content: start;
   }
 
   /* ── Atas: foto dan ringkasan ── */
@@ -128,11 +220,20 @@ const diterima = [
       0 0 0 1px rgb(20 34 75 / 0.08);
   }
 
+  /* Desain lebih tinggi dari foto, jadi dibuat sedikit lebih ramping */
+  .photo.art {
+    max-width: 420px;
+  }
+
   .photo img {
     width: 100%;
     height: auto;
     aspect-ratio: 1790 / 2240;
     object-fit: cover;
+  }
+
+  .photo.art img {
+    aspect-ratio: 1191 / 1679;
   }
 
   .info {
@@ -145,44 +246,6 @@ const diterima = [
     font-size: var(--t-md);
     line-height: 1.5;
     max-width: 52ch;
-  }
-
-  .two {
-    display: grid;
-    gap: 12px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .two li {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 14px 18px;
-    border-radius: var(--r);
-    background: var(--surf);
-    border: 1px solid var(--line);
-    font-weight: 700;
-  }
-
-  .ico {
-    flex: none;
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
-    display: grid;
-    place-items: center;
-  }
-
-  .ico.blue {
-    background: #eff6ff;
-    color: #2563eb;
-  }
-
-  .ico.green {
-    background: #ecfdf5;
-    color: #059669;
   }
 
   .ticks {
@@ -217,6 +280,7 @@ const diterima = [
   }
 
   .price {
+    margin: 0;
     display: grid;
     line-height: 1.1;
   }
@@ -251,12 +315,9 @@ const diterima = [
     border-bottom: 1px solid var(--line);
   }
 
-  .cols h3 {
+  .cols h4 {
+    margin: 0;
     font-size: var(--t-md);
-  }
-
-  .pair {
-    display: grid;
   }
 
   .plain {
@@ -343,21 +404,6 @@ const diterima = [
     line-height: 1.55;
   }
 
-  @media (min-width: 640px) {
-    .two {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .pair {
-      grid-template-columns: 1fr 1fr;
-      column-gap: 32px;
-    }
-
-    .pair section:first-child {
-      border-bottom: 1px solid var(--line);
-    }
-  }
-
   @media (min-width: 960px) {
     .top {
       grid-template-columns: minmax(0, 470px) minmax(0, 1fr);
@@ -368,13 +414,28 @@ const diterima = [
       justify-self: start;
     }
 
-    .cols {
-      grid-template-columns: 1fr 1fr;
+    .photo.art {
+      justify-self: center;
+      /* Ikut tinggi layar, supaya judul dan Desain QR muat saat menu Produk dibuka */
+      max-width: min(420px, max(260px, calc((100vh - 320px) * 0.709)));
+    }
+
+    .produk {
+      padding-top: 40px;
+    }
+
+    .produk .section-head {
+      margin-bottom: 28px;
+    }
+
+    .plus {
+      grid-template-columns: minmax(0, 470px) minmax(0, 1fr);
       column-gap: clamp(40px, 6vw, 80px);
     }
 
-    .cols .wide {
-      grid-column: 1 / -1;
+    .cols {
+      grid-template-columns: 1fr 1fr;
+      column-gap: clamp(40px, 6vw, 80px);
     }
   }
 </style>
