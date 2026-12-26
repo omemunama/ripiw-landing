@@ -4,7 +4,7 @@
  */
 
 /** Nomor WhatsApp admin, format internasional tanpa "+" atau spasi, misalnya 6281234567890. */
-export const NOMOR_WA_ADMIN = "6289501890130";
+export const NOMOR_WA_ADMIN = "6285284555235";
 
 /** Tautan produk Desain QR (file digital, produk utama) di Lynk.id. */
 export const LINK_LYNK_DESAIN = "https://lynk.id/ripiw/olxnv5ee77rj";

@@ -8,30 +8,34 @@ import {
 } from "../config";
 
 const desainDapat = [
-  "1 file desain QR siap cetak, dengan QR unik untuk usaha Anda",
-  "Kode kartu dan PIN untuk masuk dasbor",
-  "Bonus Plus 1 bulan saat aktivasi pertama",
+  "File desain QR unik untuk usaha Anda, bisa diunduh ulang tanpa batas",
+  "Aplikasi dasbor di HP berisi daftar masukan dan analitik, masuk dengan kode kartu dan PIN",
+  "Notifikasi Telegram setiap ada masukan baru",
+  "Bonus Plus 1 bulan saat aktivasi pertama: AI mengelompokkan masukan dan membuat laporan harian",
   "Panduan aktivasi singkat, termasuk video",
 ];
 
 const keunggulan = [
   "Tidak perlu mencetak sendiri, bayar sekali",
   "Scan QR, atau tempel HP untuk yang mendukung NFC",
-  "Bonus Plus 1 bulan saat aktivasi pertama",
-  "Garansi Ganti Baru bila NFC atau QR cacat",
+  "Aplikasi dasbor di HP berisi daftar masukan dan analitik",
+  "Bonus Plus 1 bulan saat aktivasi pertama: AI mengelompokkan masukan dan membuat laporan harian",
 ];
 
 const diterima = [
   "1 stand akrilik A6 berisi kartu cetak ripiw.id dengan QR unik",
   "NFC aktif dengan tautan yang sama dengan QR",
-  "Akses dasbor (kode + PIN) untuk melihat masukan pelanggan",
+  "Aplikasi dasbor (masuk dengan kode kartu dan PIN): masukan dan analitik",
+  "Notifikasi Telegram setiap ada masukan baru",
+  "Plus 1 bulan: AI mengelompokkan masukan dan laporan harian",
   "Panduan aktivasi singkat, termasuk video",
 ];
 
 const plusDapat = [
+  "AI mengelompokkan tiap masukan (jenis, kategori, sentimen, prioritas) dengan ringkasan dan saran tindakan, hingga 300 per bulan",
+  "Laporan harian pukul 08.00 WIB bila ada aktivitas, dengan rangkuman AI setelah 5 masukan baru terkumpul",
+  "Analitik lanjutan: kepuasan pelanggan dan kategori keluhan terbanyak",
   "Riwayat masukan tanpa batas (Basic hanya 7 hari terakhir)",
-  "Analisis dan pengelompokan masukan oleh AI, hingga 300 per bulan",
-  "Laporan harian berisi rangkuman AI",
   "Bisa memilih hanya dikabari untuk keluhan berat",
 ];
 ---
@@ -132,13 +136,6 @@ const plusDapat = [
           <section aria-labelledby="pk-kirim">
             <h4 id="pk-kirim">Pengiriman</h4>
             <p class="mut">Dikirim dari Bandung. Ongkos kirim dihitung di Lynk sesuai kurir yang Anda pilih.</p>
-          </section>
-          <section aria-labelledby="pk-garansi">
-            <h4 id="pk-garansi">Garansi Ganti Baru</h4>
-            <p class="mut">
-              Bila NFC atau QR pada stand cacat, kami ganti dengan yang baru. Ajukan lewat{" "}
-              <a href={waTanya} rel="noopener">WhatsApp admin</a>.
-            </p>
           </section>
         </div>
       </div>
@@ -434,8 +431,8 @@ const plusDapat = [
     }
 
     .cols {
-      grid-template-columns: 1fr 1fr;
-      column-gap: clamp(40px, 6vw, 80px);
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: clamp(32px, 4vw, 64px);
     }
   }
 </style>

@@ -31,6 +31,7 @@ const bisa = [
   "Memudahkan pelanggan membuka halaman ulasan Google Maps usaha Anda, cukup scan QR.",
   "Memberi pelanggan jalur masukan pribadi. Pesannya sampai ke Telegram dan dasbor Anda.",
   "Menampilkan dua pilihan yang sama untuk semua pelanggan, tanpa memilah siapa yang puas.",
+  "Menunjukkan di dasbor berapa kali halaman dibuka dan tombol ulasan diklik.",
   "Bekerja tanpa aplikasi dan tanpa akun untuk pelanggan.",
   "Dipindah ke tempat lain dengan PIN, kalau Anda membuka cabang atau pindah usaha.",
 ];
@@ -50,8 +51,20 @@ const faq = [
     a: "<p>Desain QR adalah file siap cetak: Anda mencetak sendiri, tanpa chip NFC. Stand akrilik adalah barang jadi ukuran A6 dengan QR dan NFC, dikirim ke alamat Anda. Halaman pelanggan dan dasbornya sama.</p>",
   },
   {
+    q: "Apa saja yang saya dapat setelah membeli?",
+    a: "<p><b>Desain QR:</b> file desain siap cetak dengan QR unik (bisa diunduh ulang tanpa batas), aplikasi dasbor di HP, notifikasi Telegram, dan bonus Plus 1 bulan saat aktivasi pertama.</p><p><b>Stand akrilik:</b> stand A6 jadi dengan QR dan NFC, aplikasi dasbor di HP, notifikasi Telegram, dan bonus Plus 1 bulan saat aktivasi pertama.</p>",
+  },
+  {
+    q: "Apa saja yang ada di aplikasi dasbor?",
+    a: "<p>Daftar masukan pelanggan dengan status Baru, Ditangani, dan Selesai, tombol balas lewat WhatsApp (bila pelanggan mengizinkan dihubungi), pengaturan toko, dan unduh desain QR.</p><p>Ada juga analitik: jumlah kunjungan, klik tombol ulasan Google, jumlah masukan, sumber scan (QR atau NFC), dan grafik per hari. Angka klik menunjukkan berapa kali tombol ditekan, bukan jumlah ulasan yang terbit di Google.</p>",
+  },
+  {
+    q: "Apa yang ditambahkan paket Plus?",
+    a: "<p>AI mengelompokkan tiap masukan menurut jenis (keluhan, saran, apresiasi), kategori (pelayanan, produk/menu, kebersihan, waktu tunggu, lainnya), sentimen, dan prioritas, disertai ringkasan dan saran tindakan, hingga 300 masukan per bulan.</p><p>Laporan harian dibuat tiap pagi pukul 08.00 WIB bila hari sebelumnya ada aktivitas; rangkuman AI muncul setelah 5 masukan baru terkumpul. Plus juga menambah analitik kepuasan dan keluhan, riwayat tanpa batas, dan pilihan notifikasi hanya untuk keluhan berat.</p><p>Bulan pertama gratis untuk kartu yang baru diaktivasi, setelah itu Rp10.000 per bulan bila ingin diperpanjang.</p>",
+  },
+  {
     q: "Bagaimana cara menerima file Desain QR?",
-    a: "<p>Setelah membayar di Lynk.id, hubungi admin lewat WhatsApp dan sebutkan email yang dipakai saat bayar. Setelah pembayaran dicek, file desain dan PIN dikirim lewat chat itu.</p>",
+    a: "<p>Setelah membayar di Lynk.id, hubungi admin lewat WhatsApp dan sebutkan email yang dipakai saat bayar. Setelah pembayaran dicek, file desain dan PIN dikirim lewat chat itu.</p><p>Setelah diaktivasi, desain bisa Anda unduh ulang dari dasbor kapan saja, tanpa batas. File hilang atau mau cetak lagi tidak perlu menghubungi admin.</p>",
   },
   {
     q: "Desain QR bisa dicetak di mana dan seukuran apa?",
@@ -78,8 +91,8 @@ const faq = [
     a: "<p>Tetap bisa. Pelanggan cukup memindai QR dengan kamera HP. NFC hanya ada di stand akrilik, sebagai jalan pintas tambahan untuk HP yang mendukungnya.</p>",
   },
   {
-    q: "Bagaimana kalau NFC atau QR di stand cacat?",
-    a: "<p>Ada Garansi Ganti Baru: bila NFC atau QR pada stand cacat, kami ganti dengan yang baru. Ajukan lewat WhatsApp admin.</p><p>Kalau tap NFC tidak bereaksi, coba dulu dengan HP lain dan pastikan NFC di HP sudah aktif. QR tetap bisa dipakai sebagai cadangan.</p>",
+    q: "Bagaimana kalau tap NFC di stand tidak bereaksi?",
+    a: "<p>Coba dulu dengan HP lain dan pastikan NFC di HP sudah aktif. QR tetap bisa dipakai sebagai cadangan.</p>",
   },
   {
     q: "Apa yang perlu saya siapkan untuk memakainya?",
@@ -95,7 +108,7 @@ const faq = [
   },
   {
     q: "Apa yang terjadi jika masa Plus habis?",
-    a: "<p>Anda turun ke paket Basic, dan QR tetap berfungsi. Halaman pelanggan tidak pernah dibatasi dan notifikasi Telegram tetap dikirim. Dasbor menampilkan masukan 7 hari terakhir. Masukan yang lebih lama tidak ditampilkan, tetapi tetap tersimpan dan terlihat lagi saat Plus aktif.</p>",
+    a: "<p>Anda turun ke paket Basic, dan QR tetap berfungsi. Halaman pelanggan tidak pernah dibatasi, notifikasi Telegram tetap dikirim, dan analitik kunjungan tetap bisa dibuka. Analisis AI, laporan harian, serta analitik kepuasan tidak ditampilkan. Dasbor menampilkan masukan 7 hari terakhir. Masukan yang lebih lama tidak ditampilkan, tetapi tetap tersimpan dan terlihat lagi saat Plus aktif.</p>",
   },
   {
     q: "Apakah data pelanggan aman?",
@@ -109,7 +122,7 @@ const faq = [
 ---
 <Base
   title="ripiw.id — Desain QR untuk ulasan Google Maps dan masukan pelanggan"
-  description="Desain QR siap cetak untuk kasir. Pelanggan scan untuk menulis ulasan di Google Maps atau mengirim masukan ke pemilik. Tanpa aplikasi. Rp10.000 sekali bayar. Tersedia juga stand akrilik dengan NFC."
+  description="Desain QR siap cetak untuk kasir. Pelanggan scan untuk menulis ulasan di Google Maps atau mengirim masukan ke pemilik. Pelanggan tanpa instal aplikasi. Rp10.000 sekali bayar. Tersedia juga stand akrilik dengan NFC."
 >
   <Hero />
   <Highlights />
@@ -153,7 +166,7 @@ const faq = [
     <div class="wrap">
       <div class="section-head reveal">
         <h2 id="cara-judul">Begini cara pelanggan memakainya</h2>
-        <p class="lead">Tiga langkah singkat, tanpa aplikasi dan tanpa daftar akun.</p>
+        <p class="lead">Tiga langkah singkat. Pelanggan tidak perlu instal aplikasi atau daftar akun.</p>
       </div>
       <ol class="steps three">
         {steps.map((s, i) => (
@@ -189,10 +202,17 @@ const faq = [
             <dd>Setiap masukan baru langsung dikirim ke Telegram Anda, lengkap dengan isi pesan dan tautan ke dasbor.</dd>
           </div>
           <div>
-            <dt>Dasbor di layar utama ponsel</dt>
+            <dt>Aplikasi dasbor di ponsel Anda</dt>
             <dd>
-              Pasang dasbor seperti aplikasi. Lihat masukan berstatus Baru, Ditangani, atau Selesai, buka
-              analitik, ganti logo toko, dan unduh desain QR siap cetak.
+              Pasang di layar utama HP, tanpa lewat toko aplikasi. Lihat masukan berstatus Baru, Ditangani, atau Selesai,
+              ganti logo toko, dan unduh desain QR siap cetak.
+            </dd>
+          </div>
+          <div>
+            <dt>Analitik</dt>
+            <dd>
+              Lihat jumlah kunjungan, berapa kali tombol ulasan Google diklik, jumlah masukan, sumber scan (QR atau NFC),
+              dan grafik per hari: 7 hari, 30 hari, atau semua waktu.
             </dd>
           </div>
           <div>
@@ -203,10 +223,11 @@ const faq = [
             </dd>
           </div>
           <div>
-            <dt>Analisis AI <span class="plus-tag">Plus</span></dt>
+            <dt>AI dan laporan harian <span class="plus-tag">Plus</span></dt>
             <dd>
-              Setiap masukan diberi jenis, sentimen, prioritas, ringkasan, dan saran tindakan. Laporan harian
-              merangkum semuanya, dan Anda bisa memilih hanya dikabari untuk keluhan berat.
+              AI mengelompokkan tiap masukan (jenis, kategori, sentimen, prioritas) dan memberi ringkasan serta saran
+              tindakan. Laporan harian dikirim tiap pagi bila ada aktivitas. Analitik juga bertambah dengan kepuasan
+              pelanggan dan kategori keluhan, dan Anda bisa memilih hanya dikabari untuk keluhan berat.
             </dd>
           </div>
         </dl>
@@ -274,8 +295,9 @@ const faq = [
           <p class="per">sekali bayar</p>
           <ul>
             <li>File desain berisi QR unik, cetak sendiri</li>
-            <li>Akses dasbor dengan kode kartu dan PIN</li>
-            <li>Bonus Plus 1 bulan saat aktivasi pertama</li>
+            <li>Unduh ulang tanpa batas setelah aktivasi</li>
+            <li>Aplikasi dasbor di HP: daftar masukan dan analitik</li>
+            <li>Bonus Plus 1 bulan: AI kelompokkan masukan dan laporan harian</li>
             <li>Tanpa chip NFC, tanpa ongkir</li>
           </ul>
         </article>
@@ -285,8 +307,8 @@ const faq = [
           <p class="per">sekali bayar</p>
           <ul>
             <li>Stand A6 jadi, QR tercetak dan NFC aktif</li>
-            <li>Bonus Plus 1 bulan saat aktivasi pertama</li>
-            <li>Garansi Ganti Baru bila NFC atau QR cacat</li>
+            <li>Aplikasi dasbor di HP: daftar masukan dan analitik</li>
+            <li>Bonus Plus 1 bulan: AI kelompokkan masukan dan laporan harian</li>
             <li>Dikirim kurir, ongkir dihitung di Lynk</li>
           </ul>
         </article>
@@ -296,7 +318,9 @@ const faq = [
           <p class="per">per bulan</p>
           <ul>
             <li>Perpanjang lewat Lynk, tulis kode kartu di catatan pesanan, lalu admin mengaktifkannya</li>
-            <li>Analisis AI, laporan harian, dan riwayat tanpa batas</li>
+            <li>AI mengelompokkan masukan, dengan ringkasan dan saran tindakan</li>
+            <li>Laporan harian dan analitik kepuasan pelanggan</li>
+            <li>Riwayat masukan tanpa batas</li>
             <li>Setelah masa Plus habis, turun ke Basic, QR tidak mati</li>
           </ul>
         </article>
@@ -361,7 +385,7 @@ const faq = [
     <div class="wrap final-in">
       <div>
         <h2 id="akhir-judul">Pasang QR di kasir Anda.</h2>
-        <p>Desain QR {HARGA_DESAIN} sekali bayar, sudah termasuk bonus Plus 1 bulan. Mau yang sudah jadi? Ada stand akrilik {HARGA_KARTU}.</p>
+        <p>Sekali bayar {HARGA_DESAIN}: desain QR, aplikasi dasbor dengan analitik di HP Anda, dan bonus Plus 1 bulan berisi AI dan laporan harian. Mau yang sudah jadi? Ada stand akrilik {HARGA_KARTU}.</p>
       </div>
       <div class="final-cta">
         <a class="btn btn-light" href={LINK_LYNK_DESAIN} rel="noopener">Beli Desain QR</a>
